@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Future of Haskell</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html"><span class="lambda">λ</span> haskell</a>
+    <div class="nav-links">
+      <a href="index.html">home</a>
+      <a href="history.html">history</a>
+      <a href="functional.html">concepts</a>
+      <a href="applications.html">applications</a>
+      <a href="libraries.html">libraries</a>
+      <a href="future.html">future</a>
+      <a href="tidbits.html">tidbits</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <p class="eyebrow">05 — Future</p>
+    <h1>The Future of Haskell</h1>
+    <p>Linear types, dependent types, new backends, and a maturing ecosystem. Haskell in 2025 and beyond — what's coming, what's landed, and what remains a research frontier.</p>
+  </div>
+</div>
+
+<main class="content">
+
+  <!-- GHC roadmap -->
+  <div class="section reveal">
+    <span class="section-label">Compiler</span>
+    <h2>GHC: What's Shipping</h2>
+    <p>
+      The Glasgow Haskell Compiler is under continuous active development by a team at the Haskell Foundation and contributors worldwide. The pace of innovation has accelerated in recent years.
+    </p>
+
+    <div class="card-grid">
+      <div class="card reveal">
+        <div class="card-icon">📐</div>
+        <h3>Linear Types (GHC 9.0+)</h3>
+        <p>Linear Haskell extends the type system to track <em>how many times</em> a value is used. A linear function must use its argument exactly once. This enables safe resource management — files, sockets, manual memory — without a garbage collector penalty or the borrow checker's complexity.</p>
+        <pre style="margin-top: 0.8rem;"><code><span class="cm">-- A linear function: uses x exactly once</span>
+<span class="fn">safeClose</span> <span class="op">::</span> <span class="ty">Handle</span> <span class="op">%1 -></span> <span class="ty">IO</span> ()
+<span class="fn">safeClose</span> h = hClose h
+
+<span class="cm">-- Can't forget to close! Compiler checks it.</span></code></pre>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🌐</div>
+        <h3>JavaScript Backend (GHC 9.6+)</h3>
+        <p>GHC 9.6 ships an official JavaScript backend, replacing the unmaintained GHCJS project. Write Haskell, deploy to the browser. This opens Haskell to full-stack web development with a single language for frontend and backend.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🔧</div>
+        <h3>WebAssembly Target</h3>
+        <p>A WASM backend for GHC is under active development. Haskell compiling to WebAssembly would enable browser execution, edge computing, and embedded environments with a sandboxed, portable binary.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">⚡</div>
+        <h3>Improved Error Messages</h3>
+        <p>GHC 9.4+ dramatically improved type error messages with colour, source spans, and actionable hints. The "scary red wall of type errors" Haskell is notorious for is progressively becoming a thing of the past.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🔌</div>
+        <h3>GHC Plugins Ecosystem</h3>
+        <p>GHC's plugin architecture allows third-party extensions to participate in compilation: custom type checkers, source transformers, and optimisation passes. The <code>ghc-exactprint</code> and <code>retrie</code> tools build on this for automated refactoring.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">📦</div>
+        <h3>Backpack Module System</h3>
+        <p>Backpack adds a mixin module system to Haskell and Cabal, enabling true abstraction over implementations without type classes. A library can be parameterised by a string backend, a serialisation format, or a database driver.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Dependent Types -->
+  <div class="section reveal">
+    <span class="section-label">Research Frontier</span>
+    <h2>Dependent Haskell</h2>
+    <p>
+      The most ambitious long-term project in the Haskell world is <strong>Dependent Haskell</strong> — extending the type system to allow types to depend on values. This would allow Haskell to express invariants currently impossible in the type system:
+    </p>
+    <ul style="list-style: none; padding: 0; margin: 1.5rem 0;">
+      <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--rule);">📏 <strong>Fixed-length vectors:</strong> <code>Vec 3 Int</code> — a list that is <em>guaranteed</em> to have exactly 3 elements</li>
+      <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--rule);">🔑 <strong>Typed resource protocols:</strong> a socket that must be opened before written to, as a type</li>
+      <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--rule);">🧮 <strong>Proof-carrying code:</strong> a sorting function that returns a proof it actually sorted the list</li>
+      <li style="padding: 0.5rem 0;">∀ <strong>Fully dependent quantification:</strong> functions from types to types to values, all unified</li>
+    </ul>
+
+    <pre><code><span class="cm">-- Today (via DataKinds/TypeFamilies extensions)</span>
+<span class="kw">data</span> <span class="ty">Vec</span> :: <span class="ty">Nat</span> <span class="op">-></span> <span class="ty">Type</span> <span class="op">-></span> <span class="ty">Type</span> <span class="kw">where</span>
+  <span class="ty">VNil</span>  <span class="op">::</span> <span class="ty">Vec</span> <span class="nu">0</span> a
+  <span class="ty">VCons</span> <span class="op">::</span> a <span class="op">-></span> <span class="ty">Vec</span> n a <span class="op">-></span> <span class="ty">Vec</span> (<span class="nu">1</span> + n) a
+
+<span class="cm">-- head is safe: compiler proves list is non-empty</span>
+<span class="fn">safeHead</span> <span class="op">::</span> <span class="ty">Vec</span> (n + <span class="nu">1</span>) a <span class="op">-></span> a
+<span class="fn">safeHead</span> (<span class="ty">VCons</span> x _) = x
+
+<span class="cm">-- Future Dependent Haskell: even more expressive</span>
+<span class="cm">-- sort :: (xs :: [a]) -> {ys :: [a] | Sorted ys && Permutation xs ys}</span></code></pre>
+
+    <div class="callout">
+      <p><strong>Status:</strong> Dependent Haskell is being implemented incrementally by Richard Eisenberg and collaborators. Pieces are landing in GHC releases — <code>DataKinds</code>, <code>TypeFamilies</code>, <code>GADTs</code> are already shipping. Full dependent types remain a 5–10 year horizon.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Effect Systems -->
+  <div class="section reveal">
+    <span class="section-label">Language Design</span>
+    <h2>The Effects Wars</h2>
+    <p>
+      How to handle effects in Haskell has been a decade-long open design question. Three major approaches compete:
+    </p>
+    <table>
+      <thead><tr><th>Approach</th><th>Example</th><th>Pros</th><th>Cons</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>mtl-style</strong></td>
+          <td><code>MonadState</code>, <code>MonadReader</code></td>
+          <td>Fast, battle-tested, widely understood</td>
+          <td>N×M instance problem, complex transformers</td>
+        </tr>
+        <tr>
+          <td><strong>Free Monads</strong></td>
+          <td><code>free</code>, <code>freer-simple</code></td>
+          <td>Interpretable effects, testable</td>
+          <td>Slow without fusion, complex internals</td>
+        </tr>
+        <tr>
+          <td><strong>Algebraic Effects</strong></td>
+          <td><code>polysemy</code>, <code>effectful</code></td>
+          <td>Clean API, interpretable, fast (<code>effectful</code>)</td>
+          <td>Still maturing, ecosystem fragmentation</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      The community is gradually converging on <strong>effectful</strong> as the practical modern choice — it matches mtl's performance while providing algebraic effects' composability and testability.
+    </p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Ergonomics -->
+  <div class="section reveal">
+    <span class="section-label">Developer Experience</span>
+    <h2>Ergonomics &amp; Tooling Improvements</h2>
+    <div class="card-grid">
+      <div class="card reveal">
+        <div class="card-icon">🔍</div>
+        <h3>Better Type Errors</h3>
+        <p>GHC's error messages are becoming dramatically more readable. Custom type error messages via <code>TypeError</code>, better unification traces, and IDE hints are all improving the "Haskell is hard" perception.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">📝</div>
+        <h3>Record Dot Syntax</h3>
+        <p>GHC 9.2 introduced <code>OverloadedRecordDot</code> — you can now write <code>person.name</code> instead of <code>name person</code>. A small change, but it dramatically improves readability of record-heavy code.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🔋</div>
+        <h3>GHCi Improvements</h3>
+        <p>The interactive REPL (GHCi) continues to gain features: faster reload, better type display, import management, and integration with the language server for a near-IDE experience in the terminal.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🧩</div>
+        <h3>Cabal v3 &amp; Nix Integration</h3>
+        <p>Reproducible builds via Cabal v3's improved solver and first-class Nix integration. Projects like <code>haskell.nix</code> enable byte-for-byte reproducible builds across machines and CI environments.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Haskell Foundation -->
+  <div class="section reveal">
+    <span class="section-label">Governance</span>
+    <h2>The Haskell Foundation</h2>
+    <p>
+      Founded in 2020, the <strong>Haskell Foundation</strong> is an independent nonprofit supporting the language's infrastructure, tooling, and community. Major initiatives include:
+    </p>
+    <div class="card-grid">
+      <div class="card reveal">
+        <div class="card-icon">🏗️</div>
+        <h3>Infrastructure Stability</h3>
+        <p>Maintaining Hackage, Hoogle, the GHC CI pipeline, and haskell.org with professional reliability standards. Moving away from volunteer-only maintenance for critical infrastructure.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">📚</div>
+        <h3>Documentation</h3>
+        <p>Commissioning and maintaining high-quality documentation. The <em>Haskell in Production</em> interview series and tutorials aimed at working programmers rather than academics.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🤝</div>
+        <h3>Industry Partnerships</h3>
+        <p>Building relationships with companies using Haskell (Standard Chartered, Mercury, Tweag, Well-Typed) to fund development and ensure the language evolves in line with practical needs.</p>
+      </div>
+    </div>
+    <div class="callout callout-amber" style="margin-top: 1.5rem;">
+      <p>The formation of the Haskell Foundation marks a maturation in the language's community governance — moving from ad-hoc volunteer coordination to structured, funded stewardship. This is a positive signal for Haskell's long-term sustainability.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Outlook -->
+  <div class="section reveal">
+    <span class="section-label">Perspective</span>
+    <h2>Haskell in 2030: A Plausible Outlook</h2>
+    <p>
+      Predicting language trajectories is hazardous, but some trends seem likely to continue:
+    </p>
+    <div class="timeline" style="margin-top: 1.5rem;">
+      <div class="timeline-item">
+        <div class="timeline-year">2025–2026</div>
+        <h3>WebAssembly &amp; JavaScript Backends Mature</h3>
+        <p>Full-stack Haskell becomes genuinely practical. Companies like Mercury lead the way in shipping production Haskell frontends. Haskell finds a niche in the web tier alongside TypeScript.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2026–2028</div>
+        <h3>Dependent Types in GHC</h3>
+        <p>Core dependent type features stabilise. Haskell begins to eat into the space occupied by Agda and Idris for verified software. Finance and aerospace adopt type-level verification for critical code.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2027+</div>
+        <h3>AI / ML Tooling Matures</h3>
+        <p>Haskell's precision and correctness properties attract attention in formal verification of neural networks and safety-critical AI systems. Type-safe differentiable programming becomes viable.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">Ongoing</div>
+        <h3>Niche Excellence, Not Mass Adoption</h3>
+        <p>Haskell will likely remain a speciality language — but one used by some of the most sophisticated engineering teams on some of the most important software. Quality over quantity.</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div style="font-family: var(--font-mono); font-size: 1.2rem; color: var(--purple); margin-bottom: 0.6rem;">λ haskell guide</div>
+      <p>A comprehensive reference to the Haskell programming language.</p>
+    </div>
+    <div>
+      <h4>Sections</h4>
+      <ul>
+        <li><a href="history.html">History</a></li>
+        <li><a href="functional.html">Concepts</a></li>
+        <li><a href="applications.html">Applications</a></li>
+        <li><a href="libraries.html">Libraries</a></li>
+        <li><a href="future.html">Future</a></li>
+        <li><a href="tidbits.html">Tidbits</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="https://www.haskell.org" target="_blank">haskell.org</a></li>
+        <li><a href="https://hackage.haskell.org" target="_blank">Hackage</a></li>
+        <li><a href="https://hoogle.haskell.org" target="_blank">Hoogle</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>λ haskell guide</span><span>pure functions all the way down</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

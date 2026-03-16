@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Functional Programming Concepts — Haskell</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html"><span class="lambda">λ</span> haskell</a>
+    <div class="nav-links">
+      <a href="index.html">home</a>
+      <a href="history.html">history</a>
+      <a href="functional.html">concepts</a>
+      <a href="applications.html">applications</a>
+      <a href="libraries.html">libraries</a>
+      <a href="future.html">future</a>
+      <a href="tidbits.html">tidbits</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <p class="eyebrow">02 — Core Concepts</p>
+    <h1>Functional Programming in Haskell</h1>
+    <p>From pure functions and currying through the Functor hierarchy, monads, type classes, and the elegant machinery of lazy evaluation.</p>
+  </div>
+</div>
+
+<main class="content">
+
+  <!-- Purity -->
+  <div class="section reveal">
+    <span class="section-label">Foundation</span>
+    <h2>Purity &amp; Referential Transparency</h2>
+    <p>
+      A function is <strong>pure</strong> if it always returns the same output for the same input and has no observable side effects. Haskell enforces purity at the type level — impure operations live inside the <code>IO</code> monad.
+    </p>
+    <p>
+      Referential transparency means you can always replace a function call with its return value without changing program behaviour. This makes reasoning, testing, and refactoring dramatically simpler.
+    </p>
+    <pre><code><span class="cm">-- Pure: always the same result for same input</span>
+<span class="fn">square</span> <span class="op">::</span> <span class="ty">Int</span> <span class="op">-></span> <span class="ty">Int</span>
+<span class="fn">square</span> n = n * n
+
+<span class="cm">-- Impure: talks to the outside world — lives in IO</span>
+<span class="fn">greet</span> <span class="op">::</span> <span class="ty">String</span> <span class="op">-></span> <span class="ty">IO</span> ()
+<span class="fn">greet</span> name = putStrLn (<span class="st">"Hello, "</span> ++ name)
+
+<span class="cm">-- The type system makes the distinction explicit!</span></code></pre>
+    <div class="callout reveal">
+      <p><strong>Consequence:</strong> A Haskell function with type <code>a → b</code> is mathematically a function. It cannot read global state, launch missiles, or throw exceptions. If it could, the type would say so.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Higher-order & currying -->
+  <div class="section reveal">
+    <span class="section-label">Core Mechanics</span>
+    <h2>Higher-Order Functions &amp; Currying</h2>
+    <p>
+      In Haskell, functions are first-class values — they can be passed as arguments, returned from functions, and stored in data structures. A <strong>higher-order function</strong> is one that takes or returns functions.
+    </p>
+    <p>
+      Every multi-argument function in Haskell is actually a <em>curried</em> function — a function that takes one argument and returns another function. The arrow <code>-></code> is right-associative, so <code>a -> b -> c</code> means <code>a -> (b -> c)</code>.
+    </p>
+
+    <div class="tabs reveal">
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="map">map</button>
+        <button class="tab-btn" data-tab="filter">filter</button>
+        <button class="tab-btn" data-tab="fold">fold</button>
+        <button class="tab-btn" data-tab="compose">compose</button>
+        <button class="tab-btn" data-tab="partial">partial application</button>
+      </div>
+      <div class="tab-panel active" data-tab="map">
+        <pre><code><span class="cm">-- map applies a function to every element of a list</span>
+<span class="fn">map</span> <span class="op">::</span> (a <span class="op">-></span> b) <span class="op">-></span> [a] <span class="op">-></span> [b]
+<span class="fn">map</span> _ []     = []
+<span class="fn">map</span> f (x:xs) = f x : map f xs
+
+<span class="cm">-- Usage</span>
+map (*<span class="nu">2</span>)    [<span class="nu">1</span>,<span class="nu">2</span>,<span class="nu">3</span>]  <span class="cm">-- [2,4,6]</span>
+map length [<span class="st">"hi"</span>, <span class="st">"haskell"</span>]  <span class="cm">-- [2,7]</span>
+map show   [<span class="nu">1</span>..<span class="nu">5</span>]  <span class="cm">-- ["1","2","3","4","5"]</span></code></pre>
+      </div>
+      <div class="tab-panel" data-tab="filter">
+        <pre><code><span class="cm">-- filter keeps only elements satisfying a predicate</span>
+<span class="fn">filter</span> <span class="op">::</span> (a <span class="op">-></span> <span class="ty">Bool</span>) <span class="op">-></span> [a] <span class="op">-></span> [a]
+<span class="fn">filter</span> _ []     = []
+<span class="fn">filter</span> p (x:xs)
+  | p x       = x : filter p xs
+  | otherwise = filter p xs
+
+<span class="cm">-- Usage</span>
+filter even    [<span class="nu">1</span>..<span class="nu">10</span>]  <span class="cm">-- [2,4,6,8,10]</span>
+filter (><span class="nu">3</span>)   [<span class="nu">1</span>..<span class="nu">5</span>]   <span class="cm">-- [4,5]</span>
+filter isUpper <span class="st">"Haskell"</span>  <span class="cm">-- "H"</span></code></pre>
+      </div>
+      <div class="tab-panel" data-tab="fold">
+        <pre><code><span class="cm">-- foldr reduces a list to a single value, right-to-left</span>
+<span class="fn">foldr</span> <span class="op">::</span> (a <span class="op">-></span> b <span class="op">-></span> b) <span class="op">-></span> b <span class="op">-></span> [a] <span class="op">-></span> b
+<span class="fn">foldr</span> _ z []     = z
+<span class="fn">foldr</span> f z (x:xs) = f x (foldr f z xs)
+
+<span class="cm">-- You can define map and filter via foldr!</span>
+<span class="fn">myMap</span> f = foldr ((:) . f) []
+<span class="fn">myFilter</span> p = foldr (\x acc <span class="op">-></span> if p x then x:acc else acc) []
+
+<span class="cm">-- sum, product, and, or... all folds</span>
+sum     = foldr (+) <span class="nu">0</span>
+product = foldr (*) <span class="nu">1</span></code></pre>
+      </div>
+      <div class="tab-panel" data-tab="compose">
+        <pre><code><span class="cm">-- (.) composes two functions: (f . g) x = f (g x)</span>
+<span class="fn">(.)</span> <span class="op">::</span> (b <span class="op">-></span> c) <span class="op">-></span> (a <span class="op">-></span> b) <span class="op">-></span> a <span class="op">-></span> c
+<span class="fn">f . g</span> = \x <span class="op">-></span> f (g x)
+
+<span class="cm">-- Point-free style — no arguments mentioned</span>
+<span class="fn">sumOfSquares</span> <span class="op">::</span> [<span class="ty">Int</span>] <span class="op">-></span> <span class="ty">Int</span>
+<span class="fn">sumOfSquares</span> = sum . map (^<span class="nu">2</span>)
+
+<span class="fn">countWords</span> <span class="op">::</span> <span class="ty">String</span> <span class="op">-></span> <span class="ty">Int</span>
+<span class="fn">countWords</span> = length . words
+
+<span class="cm">-- $ applies a function to an argument (low precedence)</span>
+putStrLn <span class="op">$</span> show <span class="op">$</span> sumOfSquares [<span class="nu">1</span>..<span class="nu">10</span>]  <span class="cm">-- "385"</span></code></pre>
+      </div>
+      <div class="tab-panel" data-tab="partial">
+        <pre><code><span class="cm">-- Partial application: supply fewer args than expected</span>
+<span class="fn">add</span> <span class="op">::</span> <span class="ty">Int</span> <span class="op">-></span> <span class="ty">Int</span> <span class="op">-></span> <span class="ty">Int</span>
+<span class="fn">add</span> x y = x + y
+
+<span class="fn">add5</span> <span class="op">::</span> <span class="ty">Int</span> <span class="op">-></span> <span class="ty">Int</span>
+<span class="fn">add5</span> = add <span class="nu">5</span>  <span class="cm">-- partially applied!</span>
+
+<span class="cm">-- Sections: operator partial application</span>
+<span class="fn">double</span>  = (*<span class="nu">2</span>)
+<span class="fn">isEven</span>  = (<span class="op">`mod`</span> <span class="nu">2</span> <span class="op">==</span> <span class="nu">0</span>)
+<span class="fn">prepend</span> = (<span class="st">">> "</span> ++)
+
+map double  [<span class="nu">1</span>,<span class="nu">2</span>,<span class="nu">3</span>]  <span class="cm">-- [2,4,6]</span>
+map prepend [<span class="st">"a"</span>,<span class="st">"b"</span>]  <span class="cm">-- [">> a",">> b"]</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Type Classes -->
+  <div class="section reveal">
+    <span class="section-label">Polymorphism</span>
+    <h2>Type Classes</h2>
+    <p>
+      Type classes are Haskell's mechanism for <em>ad-hoc polymorphism</em> — the ability to define functions that work on many types, with different behaviour for each. They resemble interfaces in OOP, but are more principled: each instance must satisfy mathematical laws.
+    </p>
+
+    <div style="margin: 2rem 0;">
+      <p style="color: rgba(255,255,255,0.65); font-family: var(--font-mono); font-size: 0.8rem; margin-bottom: 0.5rem; padding-left: 0.5rem;">Interactive type class hierarchy — nodes glow as they evaluate</p>
+      <div class="diagram-box" style="padding: 1rem;">
+        <canvas id="typeclass-canvas" style="width:100%; height:320px; display:block;"></canvas>
+      </div>
+    </div>
+
+    <pre><code><span class="cm">-- Defining a type class</span>
+<span class="kw">class</span> <span class="ty">Describable</span> a <span class="kw">where</span>
+  describe <span class="op">::</span> a <span class="op">-></span> <span class="ty">String</span>
+
+<span class="cm">-- Implementing instances</span>
+<span class="kw">instance</span> <span class="ty">Describable Bool</span> <span class="kw">where</span>
+  describe <span class="ty">True</span>  = <span class="st">"affirmative"</span>
+  describe <span class="ty">False</span> = <span class="st">"negative"</span>
+
+<span class="kw">instance</span> <span class="ty">Describable Int</span> <span class="kw">where</span>
+  describe n
+    | n > <span class="nu">0</span>    = <span class="st">"positive"</span>
+    | n < <span class="nu">0</span>    = <span class="st">"negative"</span>
+    | otherwise = <span class="st">"zero"</span></code></pre>
+
+    <div class="card-grid" style="margin-top: 1.5rem;">
+      <div class="card reveal">
+        <h4>class Eq a</h4>
+        <h3>Equality</h3>
+        <p>Defines <code>(==)</code> and <code>(/=)</code>. The law: <code>x == x</code> always; <code>x == y ↔ y == x</code>. Almost everything implements <code>Eq</code>.</p>
+      </div>
+      <div class="card reveal">
+        <h4>class Ord a</h4>
+        <h3>Ordering</h3>
+        <p>Extends <code>Eq</code> with <code>compare</code>, <code>(&lt;)</code>, <code>(&gt;)</code>, etc. Laws: total order, transitivity, antisymmetry.</p>
+      </div>
+      <div class="card reveal">
+        <h4>class Show a</h4>
+        <h3>Serialisation</h3>
+        <p>Converts to <code>String</code>. GHC can derive this automatically. Law: <code>read (show x) == x</code> for types with <code>Read</code>.</p>
+      </div>
+      <div class="card reveal">
+        <h4>class Num a</h4>
+        <h3>Numeric</h3>
+        <p>Provides <code>(+)</code>, <code>(*)</code>, <code>abs</code>, <code>signum</code>, <code>fromInteger</code>. Implemented by <code>Int</code>, <code>Integer</code>, <code>Double</code>, <code>Float</code>, and more.</p>
+      </div>
+      <div class="card reveal">
+        <h4>class Semigroup a</h4>
+        <h3>Combining</h3>
+        <p>The <code>(&lt;&gt;)</code> operator combines two values. Law: associativity. Lists, strings, <code>Maybe</code>, endomorphisms all form semigroups.</p>
+      </div>
+      <div class="card reveal">
+        <h4>class Monoid a</h4>
+        <h3>Identity + Combining</h3>
+        <p>Extends <code>Semigroup</code> with <code>mempty</code>. Laws: identity on both sides. The foundation of <code>mconcat</code>, folds, and accumulators.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Lazy eval -->
+  <div class="section reveal">
+    <span class="section-label">Evaluation Strategy</span>
+    <h2>Lazy Evaluation</h2>
+    <p>
+      Haskell uses <strong>non-strict (lazy) evaluation</strong> by default. Expressions are represented as <em>thunks</em> — suspended computations — until their value is actually needed. This enables infinite data structures and powerful composition patterns.
+    </p>
+
+    <div class="diagram-box" style="padding: 1.5rem 1rem;">
+      <p style="color: rgba(255,255,255,0.5); font-family: var(--font-mono); font-size: 0.78rem; margin-bottom: 1rem; text-align: center;">
+        Laziness demo — <code>take 5 [1..]</code> evaluates only what it needs
+      </p>
+      <canvas id="lazy-canvas" style="width:100%; height:200px; display:block;"></canvas>
+    </div>
+
+    <pre><code><span class="cm">-- Infinite list — perfectly fine in Haskell!</span>
+<span class="fn">naturals</span> <span class="op">::</span> [<span class="ty">Integer</span>]
+<span class="fn">naturals</span> = [<span class="nu">1</span>..]
+
+<span class="cm">-- Take only what you need</span>
+take <span class="nu">5</span> naturals  <span class="cm">-- [1,2,3,4,5]  (only 5 thunks forced)</span>
+
+<span class="cm">-- Fibonacci numbers — elegant via zipWith</span>
+<span class="fn">fibs</span> <span class="op">::</span> [<span class="ty">Integer</span>]
+<span class="fn">fibs</span> = <span class="nu">0</span> : <span class="nu">1</span> : zipWith (+) fibs (tail fibs)
+
+take <span class="nu">10</span> fibs  <span class="cm">-- [0,1,1,2,3,5,8,13,21,34]</span>
+
+<span class="cm">-- Sieve of Eratosthenes</span>
+<span class="fn">primes</span> = sieve [<span class="nu">2</span>..]
+  <span class="kw">where</span> sieve (p:xs) = p : sieve [x | x <span class="op"><-</span> xs, x <span class="op">`mod`</span> p /= <span class="nu">0</span>]</code></pre>
+
+    <div class="callout callout-amber">
+      <p><strong>Trade-off:</strong> Laziness is powerful but can cause <em>space leaks</em> — large thunk chains accumulate in memory. Haskell provides <code>seq</code>, <code>BangPatterns</code>, and the <code>Strict</code> pragma to force evaluation when needed.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Algebraic Data Types -->
+  <div class="section reveal">
+    <span class="section-label">Data Modelling</span>
+    <h2>Algebraic Data Types</h2>
+    <p>
+      Haskell's type system allows you to construct precise, expressive data models using two fundamental operations: <strong>sums</strong> (one-of, like <code>|</code>) and <strong>products</strong> (both, like records).
+    </p>
+    <pre><code><span class="cm">-- Sum type: a Shape is EITHER a Circle OR a Rectangle</span>
+<span class="kw">data</span> <span class="ty">Shape</span>
+  = <span class="ty">Circle</span>    <span class="ty">Double</span>           <span class="cm">-- radius</span>
+  | <span class="ty">Rectangle</span> <span class="ty">Double Double</span>   <span class="cm">-- width height</span>
+  | <span class="ty">Triangle</span>  <span class="ty">Double Double Double</span>
+
+<span class="cm">-- Pattern match to handle each case</span>
+<span class="fn">area</span> <span class="op">::</span> <span class="ty">Shape</span> <span class="op">-></span> <span class="ty">Double</span>
+<span class="fn">area</span> (<span class="ty">Circle</span> r)       = pi * r * r
+<span class="fn">area</span> (<span class="ty">Rectangle</span> w h)  = w * h
+<span class="fn">area</span> (<span class="ty">Triangle</span> a b c) =
+  <span class="kw">let</span> s = (a + b + c) / <span class="nu">2</span>
+  <span class="kw">in</span>  sqrt (s*(s-a)*(s-b)*(s-c))
+
+<span class="cm">-- Maybe: the safe alternative to null</span>
+<span class="kw">data</span> <span class="ty">Maybe</span> a = <span class="ty">Nothing</span> | <span class="ty">Just</span> a
+
+<span class="fn">safeDiv</span> <span class="op">::</span> <span class="ty">Int</span> <span class="op">-></span> <span class="ty">Int</span> <span class="op">-></span> <span class="ty">Maybe Int</span>
+<span class="fn">safeDiv</span> _ <span class="nu">0</span> = <span class="ty">Nothing</span>
+<span class="fn">safeDiv</span> x y = <span class="ty">Just</span> (x <span class="op">`div`</span> y)
+
+<span class="cm">-- Either: typed error handling</span>
+<span class="fn">parseAge</span> <span class="op">::</span> <span class="ty">String</span> <span class="op">-></span> <span class="ty">Either String Int</span>
+<span class="fn">parseAge</span> s =
+  <span class="kw">case</span> reads s <span class="kw">of</span>
+    [(n, <span class="st">""</span>)] | n >= <span class="nu">0</span> && n <= <span class="nu">150</span> <span class="op">-></span> <span class="ty">Right</span> n
+    _                              <span class="op">-></span> <span class="ty">Left</span> (<span class="st">"Invalid age: "</span> ++ s)</code></pre>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Functors, Applicatives, Monads -->
+  <div class="section reveal">
+    <span class="section-label">The Crown Jewels</span>
+    <h2>Functor → Applicative → Monad</h2>
+    <p>
+      This hierarchy of type classes is the most celebrated — and most misunderstood — aspect of Haskell. Each level adds capability:
+    </p>
+
+    <div class="diagram-box" style="padding: 1.5rem 1rem;">
+      <p style="color: rgba(255,255,255,0.5); font-family: var(--font-mono); font-size: 0.78rem; margin-bottom: 1rem; text-align: center;">
+        Monad composition chain — values flowing through context-preserving transformations
+      </p>
+      <canvas id="monad-canvas" style="width:100%; height:280px; display:block;"></canvas>
+    </div>
+
+    <div class="card-grid" style="margin-top: 1.5rem;">
+      <div class="card reveal">
+        <h4>class Functor f</h4>
+        <h3>Map over structure</h3>
+        <p><code>fmap :: (a → b) → f a → f b</code></p>
+        <p>Apply a function <em>inside</em> a context without touching the structure. List, Maybe, Either, IO, and trees are all Functors.</p>
+        <pre style="margin-top:0.8rem;"><code>fmap (+<span class="nu">1</span>) (<span class="ty">Just</span> <span class="nu">5</span>)  <span class="cm">-- Just 6</span>
+fmap (*<span class="nu">2</span>) [<span class="nu">1</span>,<span class="nu">2</span>,<span class="nu">3</span>]   <span class="cm">-- [2,4,6]</span></code></pre>
+      </div>
+      <div class="card reveal">
+        <h4>class Applicative f</h4>
+        <h3>Apply wrapped functions</h3>
+        <p><code>(&lt;*&gt;) :: f (a → b) → f a → f b</code></p>
+        <p>Like <code>fmap</code>, but the function is itself wrapped in context. Enables combining multiple independent effects.</p>
+        <pre style="margin-top:0.8rem;"><code>pure (+) <span class="op"><*></span> <span class="ty">Just</span> <span class="nu">3</span> <span class="op"><*></span> <span class="ty">Just</span> <span class="nu">4</span>
+<span class="cm">-- Just 7</span>
+(+) <span class="op"><$></span> [<span class="nu">1</span>,<span class="nu">2</span>] <span class="op"><*></span> [<span class="nu">10</span>,<span class="nu">20</span>]
+<span class="cm">-- [11,21,12,22]</span></code></pre>
+      </div>
+      <div class="card reveal">
+        <h4>class Monad m</h4>
+        <h3>Sequence &amp; chain effects</h3>
+        <p><code>(&gt;&gt;=) :: m a → (a → m b) → m b</code></p>
+        <p>Chain computations where each step can depend on the previous result. The foundation of IO, State, Parser, and more.</p>
+        <pre style="margin-top:0.8rem;"><code><span class="ty">Just</span> <span class="nu">5</span> <span class="op">>>=</span> \n <span class="op">-></span> <span class="ty">Just</span> (n * <span class="nu">2</span>)
+<span class="cm">-- Just 10</span>
+<span class="ty">Nothing</span> <span class="op">>>=</span> \n <span class="op">-></span> <span class="ty">Just</span> (n * <span class="nu">2</span>)
+<span class="cm">-- Nothing</span></code></pre>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 2rem;">Do-notation: Monads made readable</h3>
+    <p>The <code>do</code> keyword is syntactic sugar for chained <code>&gt;&gt;=</code> calls:</p>
+    <pre><code><span class="cm">-- Explicit bind chaining</span>
+<span class="fn">greetUser</span> = getLine <span class="op">>>=</span> \name <span class="op">-></span>
+             putStrLn (<span class="st">"Hello, "</span> ++ name) <span class="op">>></span>
+             putStrLn <span class="st">"Goodbye!"</span>
+
+<span class="cm">-- Equivalent do-notation (much more readable)</span>
+<span class="fn">greetUser</span> = <span class="kw">do</span>
+  name <span class="op"><-</span> getLine
+  putStrLn (<span class="st">"Hello, "</span> ++ name)
+  putStrLn <span class="st">"Goodbye!"</span></code></pre>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Pattern matching -->
+  <div class="section reveal">
+    <span class="section-label">Control Flow</span>
+    <h2>Pattern Matching &amp; Guards</h2>
+    <p>Pattern matching is Haskell's primary means of deconstructing values. It is exhaustive (the compiler warns about missing cases) and total — you can't forget a branch.</p>
+    <pre><code><span class="cm">-- Matching on a list</span>
+<span class="fn">safeHead</span> <span class="op">::</span> [a] <span class="op">-></span> <span class="ty">Maybe</span> a
+<span class="fn">safeHead</span> []    = <span class="ty">Nothing</span>
+<span class="fn">safeHead</span> (x:_) = <span class="ty">Just</span> x
+
+<span class="cm">-- Guards: boolean conditions on patterns</span>
+<span class="fn">classify</span> <span class="op">::</span> <span class="ty">Int</span> <span class="op">-></span> <span class="ty">String</span>
+<span class="fn">classify</span> n
+  | n < <span class="nu">0</span>    = <span class="st">"negative"</span>
+  | n == <span class="nu">0</span>   = <span class="st">"zero"</span>
+  | n < <span class="nu">10</span>   = <span class="st">"small"</span>
+  | n < <span class="nu">100</span>  = <span class="st">"medium"</span>
+  | otherwise = <span class="st">"large"</span>
+
+<span class="cm">-- Case expression</span>
+<span class="fn">describeList</span> <span class="op">::</span> [a] <span class="op">-></span> <span class="ty">String</span>
+<span class="fn">describeList</span> xs = <span class="st">"The list is "</span> ++ <span class="kw">case</span> xs <span class="kw">of</span>
+  []  <span class="op">-></span> <span class="st">"empty"</span>
+  [_] <span class="op">-></span> <span class="st">"a singleton"</span>
+  _   <span class="op">-></span> <span class="st">"longer"</span></code></pre>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Records & Newtypes -->
+  <div class="section reveal">
+    <span class="section-label">Data Design</span>
+    <h2>Records, Newtypes &amp; Deriving</h2>
+    <pre><code><span class="cm">-- Record syntax with named fields</span>
+<span class="kw">data</span> <span class="ty">Person</span> = <span class="ty">Person</span>
+  { firstName <span class="op">::</span> <span class="ty">String</span>
+  , lastName  <span class="op">::</span> <span class="ty">String</span>
+  , age       <span class="op">::</span> <span class="ty">Int</span>
+  } <span class="kw">deriving</span> (<span class="ty">Show</span>, <span class="ty">Eq</span>, <span class="ty">Ord</span>)
+
+alice <span class="op">::</span> <span class="ty">Person</span>
+alice = <span class="ty">Person</span> { firstName = <span class="st">"Alice"</span>, lastName = <span class="st">"Smith"</span>, age = <span class="nu">30</span> }
+
+<span class="cm">-- Record update syntax</span>
+olderAlice = alice { age = <span class="nu">31</span> }
+
+<span class="cm">-- newtype: zero-cost wrapper (no runtime overhead)</span>
+<span class="kw">newtype</span> <span class="ty">Email</span> = <span class="ty">Email</span> { unEmail <span class="op">::</span> <span class="ty">String</span> }
+<span class="kw">newtype</span> <span class="ty">UserId</span> = <span class="ty">UserId</span> { unUserId <span class="op">::</span> <span class="ty">Int</span> }
+
+<span class="cm">-- Can't accidentally mix them up!</span>
+<span class="fn">sendEmail</span> <span class="op">::</span> <span class="ty">Email</span> <span class="op">-></span> <span class="ty">IO</span> ()  <span class="cm">-- compiler enforces correct type</span></code></pre>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div style="font-family: var(--font-mono); font-size: 1.2rem; color: var(--purple); margin-bottom: 0.6rem;">λ haskell guide</div>
+      <p>A comprehensive reference to the Haskell programming language.</p>
+    </div>
+    <div>
+      <h4>Sections</h4>
+      <ul>
+        <li><a href="history.html">History</a></li>
+        <li><a href="functional.html">Concepts</a></li>
+        <li><a href="applications.html">Applications</a></li>
+        <li><a href="libraries.html">Libraries</a></li>
+        <li><a href="future.html">Future</a></li>
+        <li><a href="tidbits.html">Tidbits</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="https://www.haskell.org" target="_blank">haskell.org</a></li>
+        <li><a href="https://hackage.haskell.org" target="_blank">Hackage</a></li>
+        <li><a href="https://hoogle.haskell.org" target="_blank">Hoogle</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>λ haskell guide</span><span>pure functions all the way down</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

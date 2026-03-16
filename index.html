@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haskell — A Complete Guide</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html"><span class="lambda">λ</span> haskell</a>
+    <div class="nav-links">
+      <a href="index.html">home</a>
+      <a href="history.html">history</a>
+      <a href="functional.html">concepts</a>
+      <a href="applications.html">applications</a>
+      <a href="libraries.html">libraries</a>
+      <a href="future.html">future</a>
+      <a href="tidbits.html">tidbits</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="padding: 5rem 2rem 3rem; max-width: 1100px; margin: auto;">
+  <div class="hero" style="padding:0;">
+    <div class="hero-text">
+      <p class="subtitle fade-up">A Complete Guide</p>
+      <h1 class="fade-up-2">Pure. Lazy. <em>Elegant.</em></h1>
+      <p class="lead fade-up-3">
+        Haskell is a statically typed, purely functional programming language with non-strict semantics and strong, polymorphic typing. Since 1990 it has shaped how we think about software correctness.
+      </p>
+      <div class="hero-cta fade-up-4">
+        <a href="history.html"    class="btn btn-primary">Explore History</a>
+        <a href="functional.html" class="btn btn-secondary">Core Concepts</a>
+        <a href="applications.html" class="btn btn-amber">Case Studies</a>
+      </div>
+    </div>
+    <canvas id="lambda-canvas" width="480" height="480" title="Interactive symbol field"></canvas>
+  </div>
+</section>
+
+<!-- Quick stats -->
+<section style="background: var(--purple-dk); padding: 2.5rem 2rem; margin-bottom: 0;">
+  <div style="max-width: 1100px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 2rem; text-align: center;">
+    <div>
+      <div style="font-family: var(--font-mono); font-size: 2.2rem; color: var(--amber-lt); font-weight: 700;">1990</div>
+      <div style="color: rgba(255,255,255,0.55); font-size: 0.85rem; font-family: var(--font-mono);">First report published</div>
+    </div>
+    <div>
+      <div style="font-family: var(--font-mono); font-size: 2.2rem; color: #82AAFF; font-weight: 700;">Haskell 2010</div>
+      <div style="color: rgba(255,255,255,0.55); font-size: 0.85rem; font-family: var(--font-mono);">Latest standard</div>
+    </div>
+    <div>
+      <div style="font-family: var(--font-mono); font-size: 2.2rem; color: #C3E88D; font-weight: 700;">GHC</div>
+      <div style="color: rgba(255,255,255,0.55); font-size: 0.85rem; font-family: var(--font-mono);">Primary compiler</div>
+    </div>
+    <div>
+      <div style="font-family: var(--font-mono); font-size: 2.2rem; color: '#C792EA'; font-weight: 700;">15k+</div>
+      <div style="color: rgba(255,255,255,0.55); font-size: 0.85rem; font-family: var(--font-mono);">Hackage packages</div>
+    </div>
+    <div>
+      <div style="font-family: var(--font-mono); font-size: 2.2rem; color: var(--amber-lt); font-weight: 700;">∞</div>
+      <div style="color: rgba(255,255,255,0.55); font-size: 0.85rem; font-family: var(--font-mono);">Lazy lists possible</div>
+    </div>
+  </div>
+</section>
+
+<!-- What is Haskell -->
+<main class="content">
+  <div class="section reveal">
+    <span class="section-label">Overview</span>
+    <h2>What Makes Haskell Distinctive?</h2>
+    <p>
+      Haskell occupies a unique position in the programming language landscape. It is the language in which ideas from academic computer science — type theory, category theory, denotational semantics — have been most thoroughly applied to a practical, general-purpose language.
+    </p>
+    <div class="card-grid">
+      <div class="card reveal">
+        <div class="card-icon">🔒</div>
+        <h3>Pure Functions</h3>
+        <p>Every function is referentially transparent. No side-effects leak through the type system — the compiler enforces purity.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">💤</div>
+        <h3>Lazy Evaluation</h3>
+        <p>Expressions are evaluated only when their values are needed, enabling infinite data structures and elegant, composable code.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🧮</div>
+        <h3>Strong Static Types</h3>
+        <p>Haskell's Hindley–Milner type system infers types automatically, catching entire categories of bug at compile time.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🧩</div>
+        <h3>Type Classes</h3>
+        <p>Ad-hoc polymorphism via type classes allows principled overloading — the inspiration for interfaces in many modern languages.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🔗</div>
+        <h3>Monads &amp; Effects</h3>
+        <p>IO, State, Error handling — all encoded as ordinary values. Monads unify effect handling in a mathematically principled way.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">⚡</div>
+        <h3>Native Performance</h3>
+        <p>GHC compiles to optimised native code. Haskell programs regularly match or beat C++ in benchmarks for computationally intensive tasks.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Type anim -->
+  <div class="section reveal">
+    <span class="section-label">Live Demo</span>
+    <h2>Reading Haskell Types</h2>
+    <p>Haskell's type signatures are concise, expressive contracts. Watch <code>map</code> being built up piece by piece:</p>
+    <div class="diagram-box">
+      <pre id="type-anim" style="background: transparent; box-shadow: none; margin: 0; min-height: 160px; color: #E8E0F8; font-size: 1rem;"></pre>
+    </div>
+    <p style="margin-top: 1rem; color: var(--ink-lt); font-size: 0.95rem;">
+      The type <code>(a → b) → [a] → [b]</code> tells you everything: given a function from <em>any</em> type <code>a</code> to <em>any</em> type <code>b</code>, and a list of <code>a</code>s, produce a list of <code>b</code>s. No documentation needed.
+    </p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Sections nav -->
+  <div class="section reveal">
+    <span class="section-label">Navigate</span>
+    <h2>Explore the Guide</h2>
+    <div class="card-grid">
+      <a href="history.html" class="card" style="text-decoration:none; color: inherit; display:block;">
+        <div class="card-icon">📜</div>
+        <h3>History</h3>
+        <p>From Miranda &amp; ML to the Haskell Committee, GHC's birth, and the language's evolution through three decades.</p>
+      </a>
+      <a href="functional.html" class="card" style="text-decoration:none; color: inherit; display:block;">
+        <div class="card-icon">λ</div>
+        <h3>Functional Concepts</h3>
+        <p>Higher-order functions, currying, monads, functors, type classes, lazy evaluation — with interactive diagrams.</p>
+      </a>
+      <a href="applications.html" class="card" style="text-decoration:none; color: inherit; display:block;">
+        <div class="card-icon">🏭</div>
+        <h3>Real-World Applications</h3>
+        <p>Detailed case studies: Facebook Sigma, Cardano, GitHub Semantic, Standard Chartered Mu, and more.</p>
+      </a>
+      <a href="libraries.html" class="card" style="text-decoration:none; color: inherit; display:block;">
+        <div class="card-icon">📦</div>
+        <h3>Libraries &amp; Ecosystem</h3>
+        <p>The most important packages across parsing, concurrency, web, data science, testing, and build tools.</p>
+      </a>
+      <a href="future.html" class="card" style="text-decoration:none; color: inherit; display:block;">
+        <div class="card-icon">🔭</div>
+        <h3>Future Directions</h3>
+        <p>Linear types, dependent types, WebAssembly targets, GHC improvements, and Haskell's place in 2030+.</p>
+      </a>
+      <a href="tidbits.html" class="card" style="text-decoration:none; color: inherit; display:block;">
+        <div class="card-icon">✨</div>
+        <h3>Curiosities &amp; Tidbits</h3>
+        <p>Amusing language quirks, famous one-liners, the Haskell culture, memes, and philosophical musings.</p>
+      </a>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Hello World -->
+  <div class="section reveal">
+    <span class="section-label">Quick Start</span>
+    <h2>Your First Haskell</h2>
+    <p>Install GHC via <a href="https://www.haskell.org/ghcup/" target="_blank">GHCup</a> — then write your first program:</p>
+    <pre><code><span class="cm">-- hello.hs</span>
+<span class="kw">module</span> <span class="ty">Main</span> <span class="kw">where</span>
+
+<span class="fn">main</span> <span class="op">::</span> <span class="ty">IO</span> ()
+<span class="fn">main</span> = <span class="kw">do</span>
+  <span class="kw">let</span> greet name = <span class="st">"Hello, "</span> ++ name ++ <span class="st">"!"</span>
+  putStrLn (greet <span class="st">"Haskell"</span>)
+  mapM_ (putStrLn . show) [<span class="nu">1</span><span class="op">..</span><span class="nu">5</span>]</code></pre>
+    <p>Run with <code>runhaskell hello.hs</code> or compile with <code>ghc -O2 -o hello hello.hs</code>.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div style="font-family: var(--font-mono); font-size: 1.2rem; color: var(--purple); margin-bottom: 0.6rem;">λ haskell guide</div>
+      <p>A comprehensive reference to the Haskell programming language — its history, theory, practice, and community.</p>
+    </div>
+    <div>
+      <h4>Sections</h4>
+      <ul>
+        <li><a href="history.html">History</a></li>
+        <li><a href="functional.html">Concepts</a></li>
+        <li><a href="applications.html">Applications</a></li>
+        <li><a href="libraries.html">Libraries</a></li>
+        <li><a href="future.html">Future</a></li>
+        <li><a href="tidbits.html">Tidbits</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="https://www.haskell.org" target="_blank">haskell.org</a></li>
+        <li><a href="https://hackage.haskell.org" target="_blank">Hackage</a></li>
+        <li><a href="https://hoogle.haskell.org" target="_blank">Hoogle</a></li>
+        <li><a href="https://www.haskellwiki.org" target="_blank">HaskellWiki</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>λ haskell guide — static site for GitHub Pages</span>
+    <span>built with love &amp; pure functions</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

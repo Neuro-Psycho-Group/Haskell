@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History of Haskell</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html"><span class="lambda">λ</span> haskell</a>
+    <div class="nav-links">
+      <a href="index.html">home</a>
+      <a href="history.html">history</a>
+      <a href="functional.html">concepts</a>
+      <a href="applications.html">applications</a>
+      <a href="libraries.html">libraries</a>
+      <a href="future.html">future</a>
+      <a href="tidbits.html">tidbits</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <p class="eyebrow">01 — History</p>
+    <h1>The Making of Haskell</h1>
+    <p>From the λ-calculus of the 1930s, through Miranda and ML, to a landmark 1987 committee meeting that set out to unify the scattered world of lazy functional languages.</p>
+  </div>
+</div>
+
+<main class="content">
+
+  <!-- Origins -->
+  <div class="section reveal">
+    <span class="section-label">Deep Roots</span>
+    <h2>Before Haskell: The Intellectual Lineage</h2>
+    <p>
+      Haskell did not emerge in isolation. It is the product of decades of mathematical logic, programming language theory, and practical experimentation. To understand Haskell is to understand where it came from.
+    </p>
+
+    <div class="callout">
+      <p><strong>λ-calculus (1930s):</strong> Alonzo Church developed the lambda calculus as a formal system for expressing computation using function abstraction and application. Every Haskell program is, at its heart, an elaborate lambda expression.</p>
+    </div>
+
+    <div class="card-grid" style="margin-top: 1.5rem;">
+      <div class="card reveal">
+        <h4>LISP (1958)</h4>
+        <h3>The First Functional Language</h3>
+        <p>John McCarthy's LISP introduced the idea of treating functions as first-class values. It pioneered recursion, garbage collection, and dynamic typing — but lacked strong static types.</p>
+      </div>
+      <div class="card reveal">
+        <h4>ML (1973)</h4>
+        <h3>Types Meet Functional</h3>
+        <p>Robin Milner's Meta Language, developed at Edinburgh for theorem-proving, introduced the Hindley–Milner type inference algorithm. For the first time, a language was both functional <em>and</em> strongly typed with full inference.</p>
+      </div>
+      <div class="card reveal">
+        <h4>SASL / KRC / Miranda (1976–1985)</h4>
+        <h3>Lazy Evaluation Arrives</h3>
+        <p>David Turner's languages at the University of Kent introduced lazy (non-strict) evaluation and pattern matching. Miranda (1985) became the dominant lazy functional language, distributed commercially.</p>
+      </div>
+      <div class="card reveal">
+        <h4>Hope (1980)</h4>
+        <h3>Algebraic Data Types</h3>
+        <p>Hope, from Edinburgh, contributed algebraic data types — <code>data</code> declarations that let you define structured types via sum and product — now a cornerstone of Haskell.</p>
+      </div>
+      <div class="card reveal">
+        <h4>Orwell / LML (1984)</h4>
+        <h3>Competing Lazy Languages</h3>
+        <p>By the mid-1980s, several incompatible lazy functional languages existed: Orwell, Lazy ML, Miranda, Clean. Each research group used their own dialect — fragmenting the community.</p>
+      </div>
+      <div class="card reveal">
+        <h4>Category Theory (1940s–)</h4>
+        <h3>Mathematical Underpinning</h3>
+        <p>Saunders Mac Lane and Samuel Eilenberg's category theory would later become the conceptual vocabulary for monads, functors, and applicatives — structures that Haskell made programmable.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- The Committee -->
+  <div class="section reveal">
+    <span class="section-label">Founding Moment</span>
+    <h2>The 1987 Committee Meeting</h2>
+    <p>
+      In September 1987, at the <strong>Functional Programming Languages and Computer Architecture (FPCA)</strong> conference in Portland, Oregon, a group of researchers gathered with a radical idea: to design a single, open, standard lazy functional language that could replace the fragmented landscape.
+    </p>
+    <div class="callout callout-amber">
+      <p>The original committee included Paul Hudak (Yale), Philip Wadler (Glasgow), John Hughes (Chalmers), Simon Peyton Jones (UCL), and many others. They agreed on two non-negotiable principles: the language must be <strong>lazy</strong> and it must be <strong>purely functional</strong>.</p>
+    </div>
+    <p>
+      The language was named after the logician <strong>Haskell Brooks Curry</strong>, who made fundamental contributions to combinatory logic — the mathematical foundation underlying functional programming. It was also a nod to currying, the technique of partially applying functions.
+    </p>
+    <pre><code><span class="cm">-- Named after Haskell Brooks Curry (1900–1982)</span>
+<span class="cm">-- Logician, mathematician, and the man whose name</span>
+<span class="cm">-- appears twice in the language: "curry" as a technique,</span>
+<span class="cm">-- "Haskell" as the language itself.</span>
+
+<span class="fn">curry</span> <span class="op">::</span> ((a, b) <span class="op">-></span> c) <span class="op">-></span> a <span class="op">-></span> b <span class="op">-></span> c
+<span class="fn">curry</span> f x y = f (x, y)</code></pre>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Timeline -->
+  <div class="section reveal">
+    <span class="section-label">Chronology</span>
+    <h2>A Timeline of Haskell</h2>
+    <div class="timeline" style="margin-top: 2rem;">
+
+      <div class="timeline-item">
+        <div class="timeline-year">1987</div>
+        <h3>The Committee Convenes</h3>
+        <p>Paul Hudak, Philip Wadler, and colleagues meet at FPCA '87 in Portland. The decision is made: build a single, open standard for lazy functional programming.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">1990</div>
+        <h3>Haskell 1.0 Report</h3>
+        <p>The first formal language specification is published. It defines the core syntax, type system, and standard prelude. The language is already remarkably close to modern Haskell in spirit.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">1991</div>
+        <h3>GHC 0.10 Released</h3>
+        <p>The Glasgow Haskell Compiler, written by Simon Peyton Jones and Kevin Hammond, releases its first version. It compiles via C — native code generation comes later. GHC will eventually become <em>the</em> reference implementation.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">1992</div>
+        <h3>Monads Enter Haskell</h3>
+        <p>Philip Wadler publishes <em>"The Essence of Functional Programming"</em>, proposing monads as a way to structure programs with effects. Haskell adopts the <code>IO</code> monad, finally solving the problem of handling input/output purely.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">1996</div>
+        <h3>Haskell 1.3 — Type Classes Mature</h3>
+        <p>Monadic I/O officially enters the standard. The <code>do</code>-notation syntactic sugar makes monadic code readable. Type classes are extended and refined.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">1999</div>
+        <h3>Haskell 98</h3>
+        <p>A stable, teachable snapshot of the language is codified as Haskell 98. It becomes the reference used in most courses and textbooks. Simon Peyton Jones edits the report.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2001</div>
+        <h3>GHC Goes Native</h3>
+        <p>GHC gains a native code generator, dramatically improving compilation speed and runtime performance. The era of "Haskell is fast" begins in earnest.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2002</div>
+        <h3>Template Haskell &amp; GADTs</h3>
+        <p>Generalized Algebraic Data Types (GADTs) and Template Haskell (compile-time metaprogramming) are added as GHC extensions, opening doors to type-safe DSLs and generics.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2006</div>
+        <h3>STM and Concurrency</h3>
+        <p>GHC introduces Software Transactional Memory — a radically simple approach to concurrent programming. Composable, lock-free transactions in a functional setting.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2009</div>
+        <h3>Hackage, Cabal, and the Platform</h3>
+        <p>The Haskell Platform bundles GHC with a curated set of libraries. Hackage (the package repository) and Cabal (the build tool) mature into a practical ecosystem for real-world development.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2010</div>
+        <h3>Haskell 2010 Standard</h3>
+        <p>The current official standard. Introduces some GHC extensions into the standard, including <code>PatternGuards</code>, <code>ForeignFunctionInterface</code>, and removal of the n+k pattern. The standard is conservative by design.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2013</div>
+        <h3>Stack &amp; Stackage</h3>
+        <p>The Stack build tool and Stackage (curated, versioned package sets) arrive, addressing the "Cabal hell" of incompatible dependency combinations. Reproducible builds finally become straightforward.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2015</div>
+        <h3>Functor–Applicative–Monad Hierarchy</h3>
+        <p>A long-overdue refactoring makes <code>Applicative</code> a superclass of <code>Monad</code> in the standard Prelude. Category theory and practice finally align perfectly in the standard library.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2017</div>
+        <h3>Linear Types Proposal</h3>
+        <p>Jean-Philippe Bernardy and colleagues propose Linear Haskell, extending the type system to track resource usage. The work eventually lands in GHC 9.0 (2021).</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2021</div>
+        <h3>GHC 9.0 — Linear Types</h3>
+        <p>GHC 9.0 ships with linear types as an extension. This enables resource-safe programming — file handles, memory, sockets — without a garbage collector penalty.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2024</div>
+        <h3>GHC 9.10 &amp; Beyond</h3>
+        <p>Work continues on dependent types (the <em>Dependent Haskell</em> project), improved error messages, a new JavaScript backend, and the WebAssembly target. Haskell enters its fourth decade still evolving.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Key Figures -->
+  <div class="section reveal">
+    <span class="section-label">People</span>
+    <h2>Key Figures</h2>
+    <table>
+      <thead><tr><th>Person</th><th>Contribution</th><th>Affiliation</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Paul Hudak</strong></td><td>Co-designer, first Haskell report editor, <em>The Haskell School of Expression</em></td><td>Yale University</td></tr>
+        <tr><td><strong>Philip Wadler</strong></td><td>Monads in Haskell, list comprehensions, type class laws, Java generics</td><td>Edinburgh / Glasgow</td></tr>
+        <tr><td><strong>Simon Peyton Jones</strong></td><td>GHC's primary architect, STG machine, lazy evaluation, type classes</td><td>Cambridge / Microsoft Research</td></tr>
+        <tr><td><strong>John Hughes</strong></td><td>"Why Functional Programming Matters", Arrows, QuickCheck</td><td>Chalmers</td></tr>
+        <tr><td><strong>Robin Milner</strong></td><td>ML, Hindley–Milner type inference (precursor to Haskell types)</td><td>Edinburgh / Cambridge</td></tr>
+        <tr><td><strong>David Turner</strong></td><td>Miranda — the direct precursor to Haskell, lazy evaluation pioneer</td><td>Kent</td></tr>
+        <tr><td><strong>Koen Claessen</strong></td><td>Co-created QuickCheck, property-based testing framework</td><td>Chalmers</td></tr>
+        <tr><td><strong>Bryan O'Sullivan</strong></td><td>Attoparsec, Criterion, <em>Real World Haskell</em></td><td>Industry / Open Source</td></tr>
+        <tr><td><strong>Edward Kmett</strong></td><td>Lens library, prolific type-level programming work</td><td>Open Source</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Influence -->
+  <div class="section reveal">
+    <span class="section-label">Legacy</span>
+    <h2>Haskell's Influence on Other Languages</h2>
+    <p>
+      Haskell is often called a "laboratory for programming language ideas." Many features pioneered or refined in Haskell have since appeared in mainstream languages:
+    </p>
+    <div class="card-grid">
+      <div class="card reveal">
+        <h4>Rust</h4>
+        <h3>Algebraic Types &amp; Pattern Matching</h3>
+        <p><code>enum</code> types, <code>match</code> expressions, and the <code>Option</code>/<code>Result</code> types are direct descendants of Haskell's algebraic data types.</p>
+      </div>
+      <div class="card reveal">
+        <h4>Scala</h4>
+        <h3>Type Classes via Implicits</h3>
+        <p>Scala's type class pattern with implicits (later <code>given</code>/<code>using</code>) directly mirrors Haskell's type classes. The Cats and Scalaz libraries are explicitly inspired by Haskell.</p>
+      </div>
+      <div class="card reveal">
+        <h4>Swift &amp; Kotlin</h4>
+        <h3>Optionals &amp; Sealed Classes</h3>
+        <p>Swift's <code>Optional</code> and Kotlin's sealed classes descend from <code>Maybe</code> and ADTs. Both languages also borrowed <code>map</code>, <code>flatMap</code>, and point-free style.</p>
+      </div>
+      <div class="card reveal">
+        <h4>Python</h4>
+        <h3>List Comprehensions</h3>
+        <p>Python's list comprehension syntax (<code>[x*2 for x in xs]</code>) was directly borrowed from Haskell, which took it from set-builder notation in mathematics.</p>
+      </div>
+      <div class="card reveal">
+        <h4>C# / LINQ</h4>
+        <h3>Monadic Query Syntax</h3>
+        <p>Erik Meijer (a Haskell researcher) designed LINQ's <code>from x in xs select f(x)</code> as a monadic comprehension — directly adapting Haskell's <code>do</code>-notation for a C-family language.</p>
+      </div>
+      <div class="card reveal">
+        <h4>F# &amp; OCaml</h4>
+        <h3>ML Family</h3>
+        <p>F# (Microsoft) and OCaml share the ML heritage. F# adopted many Haskell idioms: computation expressions mirror Haskell's <code>do</code>-notation, and discriminated unions mirror ADTs.</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div style="font-family: var(--font-mono); font-size: 1.2rem; color: var(--purple); margin-bottom: 0.6rem;">λ haskell guide</div>
+      <p>A comprehensive reference to the Haskell programming language — history, theory, practice, and community.</p>
+    </div>
+    <div>
+      <h4>Sections</h4>
+      <ul>
+        <li><a href="history.html">History</a></li>
+        <li><a href="functional.html">Concepts</a></li>
+        <li><a href="applications.html">Applications</a></li>
+        <li><a href="libraries.html">Libraries</a></li>
+        <li><a href="future.html">Future</a></li>
+        <li><a href="tidbits.html">Tidbits</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="https://www.haskell.org" target="_blank">haskell.org</a></li>
+        <li><a href="https://hackage.haskell.org" target="_blank">Hackage</a></li>
+        <li><a href="https://hoogle.haskell.org" target="_blank">Hoogle</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>λ haskell guide</span><span>pure functions all the way down</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

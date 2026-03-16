@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haskell Tidbits &amp; Curiosities</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html"><span class="lambda">λ</span> haskell</a>
+    <div class="nav-links">
+      <a href="index.html">home</a>
+      <a href="history.html">history</a>
+      <a href="functional.html">concepts</a>
+      <a href="applications.html">applications</a>
+      <a href="libraries.html">libraries</a>
+      <a href="future.html">future</a>
+      <a href="tidbits.html">tidbits</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <p class="eyebrow">06 — Curiosities</p>
+    <h1>Tidbits, Quirks &amp; Delights</h1>
+    <p>The fun side of Haskell — elegant one-liners, famous quotes, language quirks, the culture, and why programmers fall in love with it.</p>
+  </div>
+</div>
+
+<main class="content">
+
+  <!-- Elegant code -->
+  <div class="section reveal">
+    <span class="section-label">Elegance</span>
+    <h2>Haskell's Most Beautiful Code</h2>
+    <p>Part of Haskell's appeal is how certain problems collapse into surprisingly concise, obviously-correct solutions:</p>
+
+    <div class="card-grid">
+      <div class="card reveal" style="grid-column: span 2;">
+        <h4>The Sieve of Eratosthenes</h4>
+        <h3>Infinite list of primes in 3 lines</h3>
+        <pre><code><span class="fn">primes</span> <span class="op">::</span> [<span class="ty">Integer</span>]
+<span class="fn">primes</span> = sieve [<span class="nu">2</span>..]
+  <span class="kw">where</span>
+    sieve (p:xs) = p : sieve [x | x <span class="op"><-</span> xs, x <span class="op">`mod`</span> p /= <span class="nu">0</span>]
+<span class="cm">-- take 10 primes → [2,3,5,7,11,13,17,19,23,29]</span></code></pre>
+      </div>
+      <div class="card reveal">
+        <h4>Fibonacci sequence</h4>
+        <h3>Infinite self-referential list</h3>
+        <pre><code><span class="fn">fibs</span> = <span class="nu">0</span> : <span class="nu">1</span> : zipWith (+) fibs (tail fibs)
+<span class="cm">-- fibs !! 100 → 354224848179261915075</span></code></pre>
+      </div>
+      <div class="card reveal">
+        <h4>Quicksort</h4>
+        <h3>Readable algorithm in 4 lines</h3>
+        <pre><code><span class="fn">qsort</span> []     = []
+<span class="fn">qsort</span> (x:xs) =
+  qsort smaller ++ [x] ++ qsort larger
+  <span class="kw">where</span> smaller = filter (<= x) xs
+        larger  = filter (>  x) xs</code></pre>
+      </div>
+      <div class="card reveal">
+        <h4>Church Numerals</h4>
+        <h3>Numbers as pure functions</h3>
+        <pre><code><span class="kw">type</span> <span class="ty">Church</span> = <span class="kw">forall</span> a. (a <span class="op">-></span> a) <span class="op">-></span> a <span class="op">-></span> a
+<span class="fn">zero</span> f x = x
+<span class="fn">succ'</span> n f x = f (n f x)
+<span class="fn">toInt</span> n = n (+<span class="nu">1</span>) <span class="nu">0</span></code></pre>
+      </div>
+      <div class="card reveal">
+        <h4>Monad comprehension</h4>
+        <h3>Pythagorean triples</h3>
+        <pre><code><span class="fn">pyth</span> n = <span class="kw">do</span>
+  a <span class="op"><-</span> [<span class="nu">1</span>..n]
+  b <span class="op"><-</span> [a..n]
+  c <span class="op"><-</span> [b..n]
+  <span class="kw">if</span> a*a + b*b == c*c
+     <span class="kw">then</span> [(a,b,c)] <span class="kw">else</span> []</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Famous quotes -->
+  <div class="section reveal">
+    <span class="section-label">Wisdom</span>
+    <h2>Famous Quotes from the Community</h2>
+
+    <div class="callout reveal" style="margin-bottom: 1rem;">
+      <p>"Haskell is the world's finest imperative programming language."</p>
+      <strong>— Simon Peyton Jones</strong>
+    </div>
+    <div class="callout callout-amber reveal" style="margin-bottom: 1rem;">
+      <p>"The essence of functional programming is the equational reasoning you can do about programs."</p>
+      <strong>— Philip Wadler</strong>
+    </div>
+    <div class="callout reveal" style="margin-bottom: 1rem;">
+      <p>"A monad is just a monoid in the category of endofunctors — what's the problem?"</p>
+      <strong>— James Iry (satirising functional programming explanations)</strong>
+    </div>
+    <div class="callout callout-amber reveal" style="margin-bottom: 1rem;">
+      <p>"Avoid success at all costs."</p>
+      <strong>— Simon Peyton Jones (on Haskell's language design philosophy — prioritising correctness over popularity)</strong>
+    </div>
+    <div class="callout reveal" style="margin-bottom: 1rem;">
+      <p>"If it compiles, it usually works."</p>
+      <strong>— Widespread Haskell folk wisdom</strong>
+    </div>
+    <div class="callout callout-amber reveal">
+      <p>"Functional programming is a radical, disruptive approach to software development — it is a fundamentally different way of thinking about computation."</p>
+      <strong>— John Hughes, "Why Functional Programming Matters" (1990)</strong>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Quirks -->
+  <div class="section reveal">
+    <span class="section-label">Quirks</span>
+    <h2>Language Oddities &amp; Gotchas</h2>
+    <p>Haskell has its share of surprising behaviours. Here are the most famous ones:</p>
+
+    <div class="card-grid">
+      <div class="card reveal">
+        <h4>The String Problem</h4>
+        <h3>String is a list of Char</h3>
+        <p>In Haskell, <code>String = [Char]</code>. Every character is a separate heap allocation. This is beautiful for reasoning but terrible for performance. Always use <code>Data.Text</code> in real code. Beginners are burned by this constantly.</p>
+        <pre><code><span class="fn">slowConcat</span> = "Hello" ++ " " ++ "World"
+<span class="cm">-- Each (++) is O(n). O(n²) in a loop!</span>
+<span class="cm">-- Use Data.Text or a Builder instead.</span></code></pre>
+      </div>
+      <div class="card reveal">
+        <h4>Numeric Literals</h4>
+        <h3>Polymorphic numbers</h3>
+        <p>The literal <code>1</code> has type <code>Num a => a</code> in Haskell. It is simultaneously an <code>Int</code>, a <code>Double</code>, a <code>Rational</code>, and anything else with a <code>Num</code> instance. This is elegant but confuses beginners expecting <code>1</code> to "just be an integer."</p>
+      </div>
+      <div class="card reveal">
+        <h4>Lazy I/O</h4>
+        <h3>The double-edged sword</h3>
+        <p><code>readFile</code> returns a lazy <code>String</code> — the file is read incrementally as characters are consumed. This seems elegant but causes resource leaks: the file handle stays open until the string is fully consumed. The <code>strict-io</code> and <code>bytestring</code> libraries fix this.</p>
+      </div>
+      <div class="card reveal">
+        <h4>The MonadFail Controversy</h4>
+        <h3>Pattern matching in do blocks</h3>
+        <p>In a <code>do</code> block, <code>let (Just x) = someValue</code> calls <code>fail</code> if the pattern doesn't match. This surprised many users. The <code>MonadFail</code> proposal (2016) separated this into its own class, making the failure mode explicit.</p>
+      </div>
+      <div class="card reveal">
+        <h4>Operator Precedence</h4>
+        <h3>It can be set by users</h3>
+        <p>Unlike most languages, Haskell lets <em>library authors</em> declare the precedence and associativity of their operators with <code>infixl</code>/<code>infixr</code>. Powerful, but can make unfamiliar code hard to parse mentally.</p>
+        <pre><code><span class="kw">infixl</span> <span class="nu">6</span> <span class="op">+</span>, <span class="op">-</span>   <span class="cm">-- built-in</span>
+<span class="kw">infixl</span> <span class="nu">7</span> <span class="op">*</span>, <span class="op">/</span>   <span class="cm">-- built-in</span>
+<span class="kw">infixr</span> <span class="nu">0</span> <span class="op">$</span>       <span class="cm">-- lowest!</span>
+<span class="kw">infixr</span> <span class="nu">9</span> <span class="op">.</span>       <span class="cm">-- highest!</span></code></pre>
+      </div>
+      <div class="card reveal">
+        <h4>Negative Literals</h4>
+        <h3>Parentheses required</h3>
+        <p>You cannot write <code>negate -5</code> — it parses as <code>negate - 5</code> (subtraction). You must write <code>negate (-5)</code>. This trips up nearly every beginner at least once.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- The Culture -->
+  <div class="section reveal">
+    <span class="section-label">Community</span>
+    <h2>The Haskell Culture</h2>
+    <p>Haskell has a distinctive community culture shaped by its academic roots and the type of programmer it attracts:</p>
+
+    <div class="card-grid">
+      <div class="card reveal">
+        <div class="card-icon">🎓</div>
+        <h3>Academic Roots</h3>
+        <p>Haskell is unusual in having deep two-way exchange between academia and industry. Papers from ICFP, POPL, and PLDI regularly influence GHC's implementation within a few years.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🏆</div>
+        <h3>Type Tetris</h3>
+        <p>Haskellers have a fondness for "type tetris" — constructing programs by fitting types together. If the types align, the program is likely correct. The compiler becomes a proof assistant.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">😅</div>
+        <h3>The Monad Curse</h3>
+        <p>Every Haskeller eventually writes a monad tutorial. The joke is that every explanation is wrong in a different way. Philip Wadler calls this "the curse of the monad" — understanding monads is deeply personal.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🌲</div>
+        <h3>Hackage Ecosystem</h3>
+        <p>The Haskell community has a tradition of prolific package publishing. Edward Kmett alone has authored hundreds of packages. The ecosystem is dense with high-quality, mathematically principled libraries.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">💬</div>
+        <h3>Haskell Discourse</h3>
+        <p>The community gathers on the Haskell Discourse forum, Reddit's r/haskell, the Haskell IRC/Matrix channels, and ZuriHac (annual Zurich hackathon). Unusually civil by internet standards.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">📖</div>
+        <h3>"Real World Haskell"</h3>
+        <p>Bryan O'Sullivan, John Goerzen, and Don Stewart's 2008 book was the first to treat Haskell as a practical language for working programmers. It still has legions of fans despite its age.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Recommended learning -->
+  <div class="section reveal">
+    <span class="section-label">Learning Path</span>
+    <h2>How to Learn Haskell</h2>
+    <p>The community has produced exceptional learning resources. The path varies by background:</p>
+    <table>
+      <thead><tr><th>Resource</th><th>Audience</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Haskell from First Principles</strong><br><em>Allen &amp; Moronuki</em></td>
+          <td>Absolute beginners</td>
+          <td>The most comprehensive, from zero. Very long (1200+ pages) but thorough. Paid ebook.</td>
+        </tr>
+        <tr>
+          <td><strong>Programming in Haskell</strong><br><em>Graham Hutton</em></td>
+          <td>CS background</td>
+          <td>Slim, rigorous, mathematically inclined. Excellent for students and academics.</td>
+        </tr>
+        <tr>
+          <td><strong>Learn You a Haskell</strong><br><em>Miran Lipovača</em></td>
+          <td>Intermediate</td>
+          <td>Free online. Whimsical illustrations. Great for programmers who know another language.</td>
+        </tr>
+        <tr>
+          <td><strong>Real World Haskell</strong><br><em>O'Sullivan et al.</em></td>
+          <td>Experienced devs</td>
+          <td>Free online. Shows Haskell solving practical problems. Some sections outdated.</td>
+        </tr>
+        <tr>
+          <td><strong>Thinking Functionally with Haskell</strong><br><em>Richard Bird</em></td>
+          <td>Algorithm-focused</td>
+          <td>Develops algorithmic thinking in Haskell. Programme derivation, efficiency analysis.</td>
+        </tr>
+        <tr>
+          <td><strong>Parallel and Concurrent Programming in Haskell</strong><br><em>Simon Marlow</em></td>
+          <td>Intermediate–Advanced</td>
+          <td>Free online. The definitive guide to threads, STM, and parallelism in Haskell.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Fun facts -->
+  <div class="section reveal">
+    <span class="section-label">Did you know?</span>
+    <h2>Assorted Fun Facts</h2>
+    <div class="card-grid">
+      <div class="card reveal">
+        <div class="card-icon">🔢</div>
+        <h3>Integer arithmetic is arbitrary precision</h3>
+        <p>Haskell's <code>Integer</code> type (not <code>Int</code>) is unbounded — it can represent numbers with millions of digits. <code>2^1000</code> is a valid Haskell expression. Great for cryptography and mathematics.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🔄</div>
+        <h3>let is recursive by default</h3>
+        <p>In Haskell, <code>let x = x + 1</code> doesn't compute — it creates an infinite loop, because <code>let</code> bindings are mutually recursive. This catches programmers from other languages off guard.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">∞</div>
+        <h3><code>undefined</code> has every type</h3>
+        <p><code>undefined :: a</code> is a value of any type in Haskell — but evaluating it throws an exception. It's used as a placeholder during development ("type-directed development") or to mark unreachable cases.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🎭</div>
+        <h3>Newtype deriving eliminates boilerplate</h3>
+        <p>The <code>GeneralizedNewtypeDeriving</code> extension lets you write one line to inherit all type class instances from a wrapped type. A zero-cost abstraction that keeps your code DRY.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🔮</div>
+        <h3>GHC can write your code</h3>
+        <p>With <code>-fdefer-type-errors</code> and typed holes (write <code>_</code> where an expression should go), GHC tells you exactly what type is needed. Combined with Hoogle, you can often find the function automatically.</p>
+        <pre><code><span class="fn">f</span> <span class="op">::</span> [a] <span class="op">-></span> <span class="ty">Maybe</span> a
+<span class="fn">f</span> xs = _  <span class="cm">-- GHC: "hole has type Maybe a"</span></code></pre>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🧬</div>
+        <h3>GHC has 150+ language extensions</h3>
+        <p>GHC supports over 150 optional language extensions, from <code>OverloadedStrings</code> (used in almost every project) to <code>QuantifiedConstraints</code> (type theory frontier). You opt in with <code>{-# LANGUAGE ... #-}</code>.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🧪</div>
+        <h3>QuickCheck was invented in Haskell (1999)</h3>
+        <p>Property-based testing — now available in Python (Hypothesis), Rust (proptest), Erlang (PropEr), and dozens of other languages — was invented by Koen Claessen and John Hughes as a Haskell library in 1999.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🤯</div>
+        <h3>Haskell's <code>show</code> is 100% safe</h3>
+        <p>Unlike many languages, Haskell's <code>show :: a -> String</code> can never throw an exception for any value in its domain. It is a total, pure function — guaranteed by the type system.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- GHC extensions you should know -->
+  <div class="section reveal">
+    <span class="section-label">Extensions</span>
+    <h2>The Extensions Everyone Uses</h2>
+    <p>Modern Haskell codebases almost universally enable these GHC extensions:</p>
+    <pre><code><span class="cm">{-# LANGUAGE OverloadedStrings    #-}</span>  <span class="cm">-- string literals work for Text, ByteString</span>
+<span class="cm">{-# LANGUAGE DeriveGeneric         #-}</span>  <span class="cm">-- auto-derive Generic for JSON, etc.</span>
+<span class="cm">{-# LANGUAGE DeriveFunctor         #-}</span>  <span class="cm">-- auto-derive Functor</span>
+<span class="cm">{-# LANGUAGE ScopedTypeVariables   #-}</span>  <span class="cm">-- bring type vars into scope in function body</span>
+<span class="cm">{-# LANGUAGE TypeApplications      #-}</span>  <span class="cm">-- f @Int x -- explicit type application</span>
+<span class="cm">{-# LANGUAGE LambdaCase            #-}</span>  <span class="cm">-- \case { Just x -> x; Nothing -> 0 }</span>
+<span class="cm">{-# LANGUAGE RecordWildCards       #-}</span>  <span class="cm">-- Person{..} to bind all fields</span>
+<span class="cm">{-# LANGUAGE TupleSections         #-}</span>  <span class="cm">-- (,True) is a function: a -> (a, True)</span>
+<span class="cm">{-# LANGUAGE MultiParamTypeClasses #-}</span>  <span class="cm">-- class Convertible a b where convert :: a -> b</span>
+<span class="cm">{-# LANGUAGE FlexibleInstances     #-}</span>  <span class="cm">-- instance Foo [Int] where -- more specific</span>
+<span class="cm">{-# LANGUAGE DataKinds             #-}</span>  <span class="cm">-- promote data types to the type level</span>
+<span class="cm">{-# LANGUAGE GADTs                 #-}</span>  <span class="cm">-- generalised algebraic data types</span></code></pre>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Closing thoughts -->
+  <div class="section reveal">
+    <span class="section-label">Coda</span>
+    <h2>Why Haskell Changes How You Think</h2>
+    <p>
+      Many programmers report that learning Haskell — even if they never use it professionally — permanently changes how they think about software. The reason is that Haskell makes ideas visible that are implicit or invisible in other languages:
+    </p>
+    <div class="callout">
+      <p>In most languages, <strong>effects are invisible</strong>. A function might read a file, throw an exception, or mutate global state — you only know by reading the implementation. In Haskell, the type tells you. <code>IO a</code> means "produces an <code>a</code> with effects." <code>a</code> means "pure."</p>
+    </div>
+    <div class="callout callout-amber" style="margin-top: 1rem;">
+      <p>In most languages, <strong>abstraction has limits</strong>. You can't easily abstract over "computations that might fail" or "computations with shared state." Haskell makes these structures <em>first-class</em> — as type classes like <code>Monad</code> — so you can write code that works for all of them at once.</p>
+    </div>
+    <p style="margin-top: 1.5rem;">
+      Whether or not you write Haskell professionally, spending time with it will make you a better programmer in every language you use. The concepts — purity, composability, type-driven design, property-based testing — transfer everywhere.
+    </p>
+    <p>
+      As Philip Wadler put it: <em>"Functional programming is not about functions. It's about thinking clearly."</em>
+    </p>
+    <div style="margin-top: 2rem; text-align: center;">
+      <a href="index.html" class="btn btn-primary" style="font-size: 1rem; padding: 0.8rem 2rem;">← Back to Home</a>
+      &nbsp;&nbsp;
+      <a href="history.html" class="btn btn-secondary" style="font-size: 1rem; padding: 0.8rem 2rem;">Begin the Journey</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div style="font-family: var(--font-mono); font-size: 1.2rem; color: var(--purple); margin-bottom: 0.6rem;">λ haskell guide</div>
+      <p>A comprehensive reference to the Haskell programming language.</p>
+    </div>
+    <div>
+      <h4>Sections</h4>
+      <ul>
+        <li><a href="history.html">History</a></li>
+        <li><a href="functional.html">Concepts</a></li>
+        <li><a href="applications.html">Applications</a></li>
+        <li><a href="libraries.html">Libraries</a></li>
+        <li><a href="future.html">Future</a></li>
+        <li><a href="tidbits.html">Tidbits</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="https://www.haskell.org" target="_blank">haskell.org</a></li>
+        <li><a href="https://hackage.haskell.org" target="_blank">Hackage</a></li>
+        <li><a href="https://hoogle.haskell.org" target="_blank">Hoogle</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>λ haskell guide</span><span>pure functions all the way down</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

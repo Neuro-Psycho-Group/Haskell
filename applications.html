@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haskell in Production — Applications &amp; Case Studies</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html"><span class="lambda">λ</span> haskell</a>
+    <div class="nav-links">
+      <a href="index.html">home</a>
+      <a href="history.html">history</a>
+      <a href="functional.html">concepts</a>
+      <a href="applications.html">applications</a>
+      <a href="libraries.html">libraries</a>
+      <a href="future.html">future</a>
+      <a href="tidbits.html">tidbits</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <p class="eyebrow">03 — Applications</p>
+    <h1>Haskell in the Real World</h1>
+    <p>From spam detection at Facebook scale to the Cardano blockchain's formal foundations — Haskell is powering critical systems where correctness is non-negotiable.</p>
+  </div>
+</div>
+
+<main class="content">
+
+  <!-- Intro -->
+  <div class="section reveal">
+    <span class="section-label">Why Industry Uses Haskell</span>
+    <h2>The Production Case</h2>
+    <p>
+      Haskell's reputation as an academic language is outdated. Since the 2010s, a growing cohort of companies in finance, security, blockchain, and developer tooling have discovered that Haskell's type safety and equational reasoning pay concrete dividends in production.
+    </p>
+    <div class="callout">
+      <p>The common thread: these companies chose Haskell when <strong>bugs are expensive</strong> — financially, reputationally, or in terms of security. The upfront investment in types pays compound returns over the life of a codebase.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1rem; margin-top: 1.5rem;">
+      <div style="background: var(--bg-card); border: 1px solid var(--rule); border-radius: var(--r); padding: 1.2rem; text-align: center;">
+        <div style="font-family: var(--font-mono); font-size: 1.8rem; color: var(--amber);">Facebook</div>
+        <div style="font-size: 0.85rem; color: var(--ink-lt);">Spam detection</div>
+      </div>
+      <div style="background: var(--bg-card); border: 1px solid var(--rule); border-radius: var(--r); padding: 1.2rem; text-align: center;">
+        <div style="font-family: var(--font-mono); font-size: 1.8rem; color: var(--purple);">GitHub</div>
+        <div style="font-size: 0.85rem; color: var(--ink-lt);">Code analysis</div>
+      </div>
+      <div style="background: var(--bg-card); border: 1px solid var(--rule); border-radius: var(--r); padding: 1.2rem; text-align: center;">
+        <div style="font-family: var(--font-mono); font-size: 1.8rem; color: #82AAFF;">Cardano</div>
+        <div style="font-size: 0.85rem; color: var(--ink-lt);">Blockchain</div>
+      </div>
+      <div style="background: var(--bg-card); border: 1px solid var(--rule); border-radius: var(--r); padding: 1.2rem; text-align: center;">
+        <div style="font-family: var(--font-mono); font-size: 1.8rem; color: var(--amber);">Standard Chartered</div>
+        <div style="font-size: 0.85rem; color: var(--ink-lt);">Finance DSL</div>
+      </div>
+      <div style="background: var(--bg-card); border: 1px solid var(--rule); border-radius: var(--r); padding: 1.2rem; text-align: center;">
+        <div style="font-family: var(--font-mono); font-size: 1.8rem; color: '#C3E88D';">Mercury</div>
+        <div style="font-size: 0.85rem; color: var(--ink-lt);">Banking</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Case Studies -->
+  <div class="section">
+
+    <!-- Facebook Sigma -->
+    <div class="case-study reveal">
+      <div class="case-study-header">
+        <h3>Facebook / Meta — Sigma</h3>
+        <div>
+          <span class="badge badge-amber">Spam Detection</span>
+          <span class="badge badge-purple">Policy Engine</span>
+        </div>
+      </div>
+      <div class="case-study-body">
+        <div class="case-study-meta">
+          <span class="badge badge-green">Active since ~2012</span>
+          <span class="badge badge-purple">Millions of req/sec</span>
+          <span class="badge badge-amber">~10M lines of Haskell</span>
+        </div>
+        <p>
+          Facebook built <strong>Sigma</strong>, their real-time spam and abuse detection system, using a purpose-built functional language called <strong>Haxl</strong> — implemented in Haskell. Every post, comment, like, and friend request that flows through Facebook is evaluated by a Sigma rule written in Haxl.
+        </p>
+        <p>
+          The key insight: spam detection policies are complex business logic, constantly changing, written by non-engineers (policy specialists). Haxl is an embedded DSL that compiles to efficient Haskell, allowing policy rules to be composed safely, evaluated concurrently, and deployed continuously.
+        </p>
+        <h4 style="margin-top: 1rem;">Why Haskell?</h4>
+        <p>
+          Haxl's concurrency model is the star. Each Haxl expression automatically batches data-fetch requests — if a rule needs to look up ten user records, Haxl issues a single batched database query rather than ten sequential ones. This is called <strong>applicative concurrency</strong>, and it emerges naturally from Haskell's Applicative/Monad structure.
+        </p>
+        <pre><code><span class="cm">-- A simplified Haxl-style policy rule</span>
+<span class="fn">isSpam</span> <span class="op">::</span> <span class="ty">PostId</span> <span class="op">-></span> <span class="ty">Haxl Bool</span>
+<span class="fn">isSpam</span> postId = <span class="kw">do</span>
+  post   <span class="op"><-</span> fetchPost postId
+  author <span class="op"><-</span> fetchUser (authorOf post)
+  <span class="cm">-- These two fetches happen CONCURRENTLY (applicative)</span>
+  (spam, age) <span class="op"><-</span> (,) <span class="op"><$></span> spamScore author <span class="op"><*></span> accountAge author
+  return (spam > <span class="nu">0.8</span> && age < <span class="nu">7</span>)</code></pre>
+        <p>
+          The team reported that Haskell's type system caught entire categories of errors before deployment. Refactoring policy logic — previously a weeks-long ordeal in imperative code — became tractable because the compiler verified the changes.
+        </p>
+      </div>
+    </div>
+
+    <!-- GitHub Semantic -->
+    <div class="case-study reveal">
+      <div class="case-study-header">
+        <h3>GitHub — Semantic</h3>
+        <div>
+          <span class="badge badge-amber">Code Analysis</span>
+          <span class="badge badge-purple">Multi-language Parsing</span>
+        </div>
+      </div>
+      <div class="case-study-body">
+        <div class="case-study-meta">
+          <span class="badge badge-green">Open Source</span>
+          <span class="badge badge-purple">~40 languages</span>
+        </div>
+        <p>
+          GitHub's <strong>Semantic</strong> project is a Haskell library for parsing, analysing, and comparing source code across ~40 programming languages. It powers GitHub's diff view, code navigation (jump-to-definition), and semantic diffs that show <em>what changed</em> rather than just which lines changed.
+        </p>
+        <p>
+          Semantic uses <strong>Tree-sitter</strong> (a parser toolkit) bindings from Haskell to parse source code into concrete syntax trees, then transforms them into abstract, language-agnostic representations using Haskell's type system to guarantee structural correctness.
+        </p>
+        <h4 style="margin-top: 1rem;">The Type-Safety Payoff</h4>
+        <p>
+          The team used <strong>higher-kinded types</strong> and <strong>type-level programming</strong> to represent syntax trees in a way that made invalid tree shapes literally unrepresentable. When adding support for a new language, the compiler would identify every place in the codebase that needed updating.
+        </p>
+        <pre><code><span class="cm">-- Type-indexed term representation (simplified)</span>
+<span class="kw">data</span> <span class="ty">Term</span> f a = <span class="ty">Term</span> { termF <span class="op">::</span> f (<span class="ty">Term</span> f a), termA <span class="op">::</span> a }
+
+<span class="cm">-- A typed diff between two terms</span>
+<span class="kw">data</span> <span class="ty">Diff</span> f a
+  = <span class="ty">Merge</span> (f (<span class="ty">Diff</span> f a))
+  | <span class="ty">Insert</span> (<span class="ty">Term</span> f a)
+  | <span class="ty">Delete</span> (<span class="ty">Term</span> f a)
+  | <span class="ty">Replace</span> (<span class="ty">Term</span> f a) (<span class="ty">Term</span> f a)</code></pre>
+      </div>
+    </div>
+
+    <!-- Cardano -->
+    <div class="case-study reveal">
+      <div class="case-study-header">
+        <h3>IOHK — Cardano Blockchain</h3>
+        <div>
+          <span class="badge badge-amber">Blockchain</span>
+          <span class="badge badge-purple">Smart Contracts</span>
+          <span class="badge badge-green">Formal Methods</span>
+        </div>
+      </div>
+      <div class="case-study-body">
+        <div class="case-study-meta">
+          <span class="badge badge-green">Launched 2017</span>
+          <span class="badge badge-purple">Top-10 Cryptocurrency</span>
+          <span class="badge badge-amber">Peer-reviewed research</span>
+        </div>
+        <p>
+          <strong>Cardano</strong>, developed by IOHK (Input Output Hong Kong), is among the largest blockchain platforms by market capitalisation — and its entire stack, from the node to the smart contract platform, is written in Haskell.
+        </p>
+        <p>
+          IOHK's philosophy is "evidence-based software development." Every major design decision in Cardano is backed by peer-reviewed academic papers. The <strong>Ouroboros</strong> proof-of-stake consensus protocol was formally verified before implementation. Haskell was chosen because it is the closest mainstream language to the mathematical specifications.
+        </p>
+        <h4 style="margin-top: 1rem;">Plutus: Smart Contracts in Haskell</h4>
+        <p>
+          Cardano's smart contract platform, <strong>Plutus</strong>, is an embedded DSL in Haskell. Developers write contracts in a subset of Haskell, which compiles to Plutus Core — a typed lambda calculus used on-chain. The same language is used for on-chain and off-chain logic, and the type system ensures contracts cannot enter invalid states.
+        </p>
+        <pre><code><span class="cm">-- Simplified Plutus validator (smart contract)</span>
+<span class="fn">validator</span> <span class="op">::</span> <span class="ty">Datum</span> <span class="op">-></span> <span class="ty">Redeemer</span> <span class="op">-></span> <span class="ty">ScriptContext</span> <span class="op">-></span> <span class="ty">Bool</span>
+<span class="fn">validator</span> datum redeemer ctx =
+  traceIfFalse <span class="st">"wrong deadline"</span> checkDeadline &&
+  traceIfFalse <span class="st">"wrong signature"</span> checkSig
+  <span class="kw">where</span>
+    info       = scriptContextTxInfo ctx
+    checkSig   = txSignedBy info (beneficiary datum)
+    checkDeadline = contains (from (deadline datum))
+                             (txInfoValidRange info)</code></pre>
+        <p>
+          The use of formal proofs and Haskell together represents perhaps the most ambitious application of the language in production — billions of dollars of assets secured by formally-reasoned-about Haskell code.
+        </p>
+      </div>
+    </div>
+
+    <!-- Standard Chartered -->
+    <div class="case-study reveal">
+      <div class="case-study-header">
+        <h3>Standard Chartered — Mu &amp; the Strats Platform</h3>
+        <div>
+          <span class="badge badge-amber">Finance</span>
+          <span class="badge badge-purple">DSL</span>
+          <span class="badge badge-green">Risk Management</span>
+        </div>
+      </div>
+      <div class="case-study-body">
+        <div class="case-study-meta">
+          <span class="badge badge-green">~300 Haskell developers</span>
+          <span class="badge badge-purple">One of the largest FP deployments</span>
+        </div>
+        <p>
+          Standard Chartered Bank runs one of the world's largest Haskell deployments in finance. Their <strong>Strats</strong> (Strategies) platform uses Haskell for derivative pricing, risk management, trade lifecycle, and regulatory reporting across global operations.
+        </p>
+        <p>
+          The platform includes <strong>Mu</strong>, a domain-specific language embedded in Haskell for expressing financial instruments. Mu programs can be symbolically differentiated (for computing risk Greeks), serialised, parallelised, and optimised — all without touching the business logic.
+        </p>
+        <h4 style="margin-top: 1rem;">Why Finance Loves Haskell</h4>
+        <p>
+          In finance, a bug in risk code can mean multi-million dollar losses or regulatory violations. Haskell's type system makes it possible to express domain invariants — a notional amount must be positive, a date must be after trade date — as types rather than comments. The compiler enforces these invariants automatically.
+        </p>
+        <p>
+          The bank has invested heavily in training — they run internal Haskell courses and have contributed to GHC itself. Their engineering blog is a goldmine of practical Haskell wisdom at scale.
+        </p>
+      </div>
+    </div>
+
+    <!-- Mercury -->
+    <div class="case-study reveal">
+      <div class="case-study-header">
+        <h3>Mercury — Banking as a Service</h3>
+        <div>
+          <span class="badge badge-amber">FinTech</span>
+          <span class="badge badge-purple">Full-stack Haskell</span>
+        </div>
+      </div>
+      <div class="case-study-body">
+        <div class="case-study-meta">
+          <span class="badge badge-green">Founded 2017</span>
+          <span class="badge badge-purple">$10B+ deposits</span>
+        </div>
+        <p>
+          Mercury, a US neo-bank serving startups and SMBs, has built its entire platform in Haskell — frontend (via Reflex-FRP or GHCJS), backend API, and database layer. As of 2023, they manage over $10 billion in deposits with a remarkably lean engineering team.
+        </p>
+        <p>
+          CEO Immad Akhund has publicly credited Haskell's type safety with enabling rapid iteration. Mercury uses the <strong>Servant</strong> library to define their API as a type — meaning type mismatches between client and server are caught at compile time, not in production.
+        </p>
+        <h4 style="margin-top: 1rem;">Servant: APIs as Types</h4>
+        <pre><code><span class="cm">-- The API is a type! Client and server share this spec</span>
+<span class="kw">type</span> <span class="ty">BankAPI</span> =
+       <span class="st">"accounts"</span> <span class="op">:></span> <span class="ty">Get</span> '[<span class="ty">JSON</span>] [<span class="ty">Account</span>]
+  <span class="op">:&lt;|></span> <span class="st">"transfer"</span> <span class="op">:></span> <span class="ty">ReqBody</span> '[<span class="ty">JSON</span>] <span class="ty">TransferRequest</span>
+                  <span class="op">:></span> <span class="ty">Post</span> '[<span class="ty">JSON</span>] <span class="ty">TransferResult</span>
+
+<span class="cm">-- Type mismatch between client and server = compile error</span>
+<span class="fn">bankClient</span> <span class="op">::</span> <span class="ty">Client ClientM BankAPI</span>
+<span class="fn">bankClient</span> = client (<span class="ty">Proxy</span> <span class="op">::</span> <span class="ty">Proxy BankAPI</span>)</code></pre>
+      </div>
+    </div>
+
+    <!-- Pandoc -->
+    <div class="case-study reveal">
+      <div class="case-study-header">
+        <h3>Pandoc — Universal Document Converter</h3>
+        <div>
+          <span class="badge badge-amber">Developer Tools</span>
+          <span class="badge badge-purple">Open Source</span>
+        </div>
+      </div>
+      <div class="case-study-body">
+        <div class="case-study-meta">
+          <span class="badge badge-green">Created 2006 by John MacFarlane</span>
+          <span class="badge badge-purple">50+ formats</span>
+          <span class="badge badge-amber">Used by Jupyter, RMarkdown, many more</span>
+        </div>
+        <p>
+          <strong>Pandoc</strong> is the de facto universal document converter, translating between Markdown, LaTeX, HTML, DOCX, PDF, EPUB, and 50+ other formats. It is written entirely in Haskell and is one of the most widely deployed Haskell programs in the world — bundled with R's knitr, Jupyter, and dozens of other tools.
+        </p>
+        <p>
+          Pandoc's architecture is a beautiful demonstration of Haskell's strengths: an internal abstract representation of documents expressed as algebraic data types, with a clean parser and renderer for each format. Adding a new output format means writing a function from <code>Pandoc</code> (the AST) to <code>Text</code>.
+        </p>
+        <pre><code><span class="cm">-- Pandoc's internal document representation (simplified)</span>
+<span class="kw">data</span> <span class="ty">Block</span>
+  = <span class="ty">Para</span>    [<span class="ty">Inline</span>]
+  | <span class="ty">Header</span>  <span class="ty">Int Attr</span> [<span class="ty">Inline</span>]
+  | <span class="ty">CodeBlock</span> <span class="ty">Attr Text</span>
+  | <span class="ty">BulletList</span> [[<span class="ty">Block</span>]]
+  | <span class="ty">Table</span> ...
+
+<span class="kw">data</span> <span class="ty">Inline</span>
+  = <span class="ty">Str</span> <span class="ty">Text</span>
+  | <span class="ty">Emph</span> [<span class="ty">Inline</span>]
+  | <span class="ty">Strong</span> [<span class="ty">Inline</span>]
+  | <span class="ty">Link</span> <span class="ty">Attr</span> [<span class="ty">Inline</span>] <span class="ty">Target</span>
+  | <span class="ty">Code</span> <span class="ty">Attr Text</span></code></pre>
+      </div>
+    </div>
+
+    <!-- Galois -->
+    <div class="case-study reveal">
+      <div class="case-study-header">
+        <h3>Galois Inc. — Formal Verification &amp; Cryptography</h3>
+        <div>
+          <span class="badge badge-amber">Defence / Security</span>
+          <span class="badge badge-purple">Formal Methods</span>
+        </div>
+      </div>
+      <div class="case-study-body">
+        <div class="case-study-meta">
+          <span class="badge badge-green">Founded 1999</span>
+          <span class="badge badge-purple">DARPA / NSA contracts</span>
+        </div>
+        <p>
+          Galois is a research and development firm that works on high-assurance software for the US government, defence sector, and critical infrastructure. They have been a major Haskell shop since their founding and have contributed significantly to the GHC ecosystem.
+        </p>
+        <p>
+          Their projects include <strong>Cryptol</strong> (a domain-specific language for cryptographic algorithms, used by NSA), <strong>SAW</strong> (Software Analysis Workbench for formal verification of C and LLVM code), and contributions to the <strong>Haskell Cryptography Group</strong>.
+        </p>
+        <p>
+          Galois represents the frontier of using Haskell not just as a programming language but as a platform for formal reasoning — where the program itself is the proof.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- Domain summary -->
+  <div class="section reveal">
+    <span class="section-label">Domains</span>
+    <h2>Where Haskell Excels</h2>
+    <table>
+      <thead><tr><th>Domain</th><th>Why Haskell?</th><th>Example Tools/Users</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Finance &amp; Trading</strong></td>
+          <td>Type-safe domain models, DSL for instruments, no runtime surprises</td>
+          <td>Standard Chartered, Barclays, Jane Street (OCaml cousin)</td>
+        </tr>
+        <tr>
+          <td><strong>Blockchain &amp; Crypto</strong></td>
+          <td>Formal verification, smart contract safety, pure computation</td>
+          <td>Cardano/IOHK, Marlowe, Plutus</td>
+        </tr>
+        <tr>
+          <td><strong>Compilers &amp; Tooling</strong></td>
+          <td>Algebraic syntax trees, parser combinators, type-directed transformation</td>
+          <td>GHC itself, Purescript, Elm (inspired by Haskell)</td>
+        </tr>
+        <tr>
+          <td><strong>Developer Tools</strong></td>
+          <td>Multi-language parsing, correct-by-construction transformations</td>
+          <td>Pandoc, Semantic, ShellCheck, Codemod</td>
+        </tr>
+        <tr>
+          <td><strong>Security &amp; Cryptography</strong></td>
+          <td>Formal proofs, type-level security properties, side-channel resistance</td>
+          <td>Galois, Cryptol, HaskellCrypto</td>
+        </tr>
+        <tr>
+          <td><strong>Large-scale Data</strong></td>
+          <td>Lazy streams, parallel data processing, correct aggregation</td>
+          <td>Facebook Haxl, Conduit pipelines</td>
+        </tr>
+        <tr>
+          <td><strong>Web Backends</strong></td>
+          <td>Type-safe routing (Servant), composable middleware, concurrent requests</td>
+          <td>Mercury, Hasura (partial), various startups</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div style="font-family: var(--font-mono); font-size: 1.2rem; color: var(--purple); margin-bottom: 0.6rem;">λ haskell guide</div>
+      <p>A comprehensive reference to the Haskell programming language.</p>
+    </div>
+    <div>
+      <h4>Sections</h4>
+      <ul>
+        <li><a href="history.html">History</a></li>
+        <li><a href="functional.html">Concepts</a></li>
+        <li><a href="applications.html">Applications</a></li>
+        <li><a href="libraries.html">Libraries</a></li>
+        <li><a href="future.html">Future</a></li>
+        <li><a href="tidbits.html">Tidbits</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="https://www.haskell.org" target="_blank">haskell.org</a></li>
+        <li><a href="https://hackage.haskell.org" target="_blank">Hackage</a></li>
+        <li><a href="https://hoogle.haskell.org" target="_blank">Hoogle</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>λ haskell guide</span><span>pure functions all the way down</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haskell Libraries &amp; Ecosystem</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html"><span class="lambda">λ</span> haskell</a>
+    <div class="nav-links">
+      <a href="index.html">home</a>
+      <a href="history.html">history</a>
+      <a href="functional.html">concepts</a>
+      <a href="applications.html">applications</a>
+      <a href="libraries.html">libraries</a>
+      <a href="future.html">future</a>
+      <a href="tidbits.html">tidbits</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <p class="eyebrow">04 — Ecosystem</p>
+    <h1>Libraries &amp; the Haskell Ecosystem</h1>
+    <p>Hackage hosts over 15,000 packages. Here are the essential ones — the libraries every Haskeller should know, organised by domain.</p>
+  </div>
+</div>
+
+<main class="content">
+
+  <!-- Toolchain -->
+  <div class="section reveal">
+    <span class="section-label">Getting Started</span>
+    <h2>The Toolchain</h2>
+    <div class="lib-grid">
+      <div class="lib-card reveal">
+        <div class="lib-name">GHC</div>
+        <div class="lib-cat">Compiler</div>
+        <p>The Glasgow Haskell Compiler. The only production-grade Haskell compiler. Supports hundreds of language extensions, native code generation, LLVM backend, and a JavaScript backend.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">GHCup</div>
+        <div class="lib-cat">Toolchain Manager</div>
+        <p>The recommended way to install GHC, Cabal, Stack, and HLS. One command: <code>curl --proto '=https' --tlsv1.2 -sSf https://get-ghcup.haskell.org | sh</code></p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">Cabal</div>
+        <div class="lib-cat">Build Tool</div>
+        <p>The traditional Haskell build tool and package format. Cabal 3.x introduced <code>cabal-install</code> with improved dependency solving. Used directly or via Stack.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">Stack</div>
+        <div class="lib-cat">Build Tool</div>
+        <p>Reproducible builds using Stackage snapshots — curated, version-locked package sets. Particularly popular in enterprise settings where reproducibility is critical.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">HLS — Haskell Language Server</div>
+        <div class="lib-cat">IDE Integration</div>
+        <p>Language Server Protocol (LSP) implementation for Haskell. Provides hover types, go-to-definition, completions, and inline errors in VS Code, Neovim, Emacs, and more.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">Hackage</div>
+        <div class="lib-cat">Package Repository</div>
+        <p>Central repository for Haskell packages. All published packages include source code, documentation (Haddock), and reverse dependency information.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">Hoogle</div>
+        <div class="lib-cat">Search Engine</div>
+        <p>Search Haskell libraries by <em>type signature</em>. Ask "what function takes <code>[a]</code> and returns <code>Maybe a</code>?" and Hoogle finds it. Unique and invaluable.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">Fourmolu / Ormolu</div>
+        <div class="lib-cat">Code Formatter</div>
+        <p>Opinionated, deterministic formatters for Haskell. Ormolu has zero configuration; Fourmolu adds a handful of style options. Both integrate with HLS.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Core Libraries -->
+  <div class="section reveal">
+    <span class="section-label">Foundation</span>
+    <h2>Core &amp; Data Structure Libraries</h2>
+    <div class="lib-grid">
+      <div class="lib-card reveal">
+        <div class="lib-name">base</div>
+        <div class="lib-cat">Standard Library</div>
+        <p>The foundation: Prelude, Data.List, Data.Maybe, Data.Either, System.IO. Bundled with GHC. Every Haskell program implicitly imports it.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">containers</div>
+        <div class="lib-cat">Data Structures</div>
+        <p>Efficient <code>Map</code>, <code>Set</code>, <code>Sequence</code>, <code>IntMap</code>, <code>Graph</code>. The go-to for ordered, immutable collections. Implemented with weight-balanced trees.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">unordered-containers</div>
+        <div class="lib-cat">Data Structures</div>
+        <p><code>HashMap</code> and <code>HashSet</code> based on HAMT (Hash Array Mapped Tries). Faster than <code>Map</code> for large datasets when ordering isn't required.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">vector</div>
+        <div class="lib-cat">Arrays</div>
+        <p>High-performance mutable and immutable arrays. Includes fusion-optimised operations that compile to tight loops. Essential for numerical computing.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">text</div>
+        <div class="lib-cat">Strings</div>
+        <p>Efficient Unicode text type (UTF-16 internally). Replaces <code>String = [Char]</code> for production code. Has a strict (<code>Data.Text</code>) and lazy variant.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">bytestring</div>
+        <div class="lib-cat">Binary Data</div>
+        <p>Efficient byte arrays for binary and ASCII data. Essential for networking, file I/O, and serialisation. Has strict, lazy, and builder variants.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">transformers</div>
+        <div class="lib-cat">Monad Transformers</div>
+        <p><code>StateT</code>, <code>ReaderT</code>, <code>WriterT</code>, <code>ExceptT</code> — building blocks for layering monadic effects. The foundation of mtl-style programming.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">mtl</div>
+        <div class="lib-cat">Effect Classes</div>
+        <p>Type class versions of monad transformers: <code>MonadState</code>, <code>MonadReader</code>, <code>MonadError</code>. Write functions polymorphic over the effect stack.</p>
+      </div>
+    </div>
+
+    <pre style="margin-top: 2rem;"><code><span class="cm">-- Using containers and text together</span>
+<span class="kw">import qualified</span> <span class="ty">Data.Map.Strict</span> <span class="kw">as</span> M
+<span class="kw">import qualified</span> <span class="ty">Data.Text</span> <span class="kw">as</span> T
+
+<span class="fn">wordCount</span> <span class="op">::</span> <span class="ty">T.Text</span> <span class="op">-></span> M.<span class="ty">Map T.Text Int</span>
+<span class="fn">wordCount</span> = foldr (\w m <span class="op">-></span> M.insertWith (+) w <span class="nu">1</span> m) M.empty
+           . T.words</code></pre>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Parsing -->
+  <div class="section reveal">
+    <span class="section-label">Parsing</span>
+    <h2>Parser Combinators</h2>
+    <p>
+      Haskell excels at parsing. Parser combinators — a Haskell invention — build complex parsers from small, composable pieces. No grammar files, no code generation, just functions.
+    </p>
+    <div class="lib-grid">
+      <div class="lib-card reveal">
+        <div class="lib-name">megaparsec</div>
+        <div class="lib-cat">Parser Combinators</div>
+        <p>The current gold standard for Haskell parsing. Excellent error messages, full Unicode support, custom error types, and a comprehensive test suite.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">attoparsec</div>
+        <div class="lib-cat">Fast Parsing</div>
+        <p>Optimised for performance — up to 10× faster than Parsec for simple grammars. Used in high-throughput network protocol and data format parsing. Less detailed errors.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">aeson</div>
+        <div class="lib-cat">JSON</div>
+        <p>The standard JSON library. Uses GHC's <code>Generics</code> to automatically derive JSON encoders/decoders from data type structure. Also supports manual instances for control.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">yaml</div>
+        <div class="lib-cat">YAML / Config</div>
+        <p>YAML parsing and rendering, with integration into aeson's JSON types. Widely used for configuration files in Haskell applications.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">cassava</div>
+        <div class="lib-cat">CSV</div>
+        <p>Streaming CSV parsing with automatic encoding/decoding. Handles RFC 4180 correctly, supports custom field types, and integrates with streaming libraries.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">xml-conduit</div>
+        <div class="lib-cat">XML</div>
+        <p>Streaming XML parsing via Conduit. Handles large XML documents without loading them entirely into memory.</p>
+      </div>
+    </div>
+
+    <pre style="margin-top: 1.5rem;"><code><span class="cm">-- Parser combinator example with megaparsec</span>
+<span class="kw">import</span> <span class="ty">Text.Megaparsec</span>
+<span class="kw">import</span> <span class="ty">Text.Megaparsec.Char</span>
+
+<span class="kw">type</span> <span class="ty">Parser</span> = <span class="ty">Parsec Void Text</span>
+
+<span class="fn">pPoint</span> <span class="op">::</span> <span class="ty">Parser (Int, Int)</span>
+<span class="fn">pPoint</span> = <span class="kw">do</span>
+  x <span class="op"><-</span> decimal
+  char <span class="st">','</span>
+  y <span class="op"><-</span> decimal
+  return (x, y)
+
+<span class="cm">-- Compose parsers to build a CSV row parser</span>
+<span class="fn">pRow</span> <span class="op">::</span> <span class="ty">Parser [Int]</span>
+<span class="fn">pRow</span> = decimal <span class="op">`sepBy`</span> char <span class="st">','</span></code></pre>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Web -->
+  <div class="section reveal">
+    <span class="section-label">Web Development</span>
+    <h2>Web Frameworks &amp; HTTP</h2>
+    <div class="lib-grid">
+      <div class="lib-card reveal">
+        <div class="lib-name">servant</div>
+        <div class="lib-cat">Type-safe APIs</div>
+        <p>Define your REST API as a type. The compiler verifies that client and server agree on routes, methods, request bodies, and response types. Revolutionary for API design.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">warp</div>
+        <div class="lib-cat">HTTP Server</div>
+        <p>Extremely fast HTTP/1.1 and HTTP/2 server. Regularly appears in the TechEmpower benchmarks. The underlying server for Yesod, Servant, and Scotty.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">scotty</div>
+        <div class="lib-cat">Web Framework</div>
+        <p>Minimal, Sinatra-inspired DSL for web apps. Great for microservices and prototyping. Dead simple API: <code>get "/hello" $ text "Hello, World!"</code></p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">yesod</div>
+        <div class="lib-cat">Full-stack Framework</div>
+        <p>A full-stack web framework with type-safe URLs, persistent (type-safe ORM), shakespearean templates, and authentication. The Rails equivalent in Haskell.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">http-client / http-conduit</div>
+        <div class="lib-cat">HTTP Client</div>
+        <p>HTTP client library for making requests. <code>http-conduit</code> adds streaming. <code>wreq</code> wraps it in a friendlier lens-based API.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">websockets</div>
+        <div class="lib-cat">WebSockets</div>
+        <p>RFC 6455 WebSocket implementation. Supports both client and server roles. Used for real-time applications, chat, and live data streams.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Concurrency -->
+  <div class="section reveal">
+    <span class="section-label">Concurrency &amp; Parallelism</span>
+    <h2>Concurrent &amp; Parallel Programming</h2>
+    <div class="lib-grid">
+      <div class="lib-card reveal">
+        <div class="lib-name">async</div>
+        <div class="lib-cat">Async Concurrency</div>
+        <p>Simple, composable asynchronous programming. <code>async</code>, <code>wait</code>, <code>race</code>, <code>concurrently</code> — higher-level abstractions over threads. The recommended way to do async I/O.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">stm</div>
+        <div class="lib-cat">Software Transactional Memory</div>
+        <p>Composable, lock-free concurrent data structures. <code>TVar</code>, <code>TMVar</code>, <code>TQueue</code>, <code>TChan</code>. Write concurrent code without locks — transactions compose and retry automatically.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">parallel</div>
+        <div class="lib-cat">Parallelism</div>
+        <p>Data-parallel programming with strategies. <code>parMap</code>, <code>rdeepseq</code> — annotate pure computations to run in parallel with minimal code changes.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">streaming / conduit</div>
+        <div class="lib-cat">Streaming</div>
+        <p>Process large data sets with constant memory. Composable pipes that fuse for efficiency. Essential for ETL, log processing, and large file handling.</p>
+      </div>
+    </div>
+
+    <pre style="margin-top: 1.5rem;"><code><span class="cm">-- STM example: concurrent counter with no locks!</span>
+<span class="kw">import</span> <span class="ty">Control.Concurrent.STM</span>
+
+<span class="fn">main</span> <span class="op">::</span> <span class="ty">IO</span> ()
+<span class="fn">main</span> = <span class="kw">do</span>
+  counter <span class="op"><-</span> newTVarIO (<span class="nu">0</span> <span class="op">::</span> <span class="ty">Int</span>)
+  <span class="cm">-- 100 threads all increment, no race conditions</span>
+  replicateConcurrently_ <span class="nu">100</span> <span class="op">$</span>
+    atomically <span class="op">$</span> modifyTVar' counter (+<span class="nu">1</span>)
+  val <span class="op"><-</span> readTVarIO counter
+  print val  <span class="cm">-- Always prints 100</span></code></pre>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Databases -->
+  <div class="section reveal">
+    <span class="section-label">Databases</span>
+    <h2>Database Libraries</h2>
+    <div class="lib-grid">
+      <div class="lib-card reveal">
+        <div class="lib-name">persistent</div>
+        <div class="lib-cat">ORM</div>
+        <p>Type-safe database access using a DSL for schema definition. Backends for PostgreSQL, MySQL, SQLite, MongoDB. Automatic migrations. Used heavily in Yesod.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">esqueleto</div>
+        <div class="lib-cat">Type-safe SQL</div>
+        <p>Type-safe SQL DSL that sits on top of Persistent. Write SQL-like queries that are verified at compile time — invalid joins are a type error.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">hasql</div>
+        <div class="lib-cat">PostgreSQL</div>
+        <p>High-performance PostgreSQL library. Efficient binary protocol, connection pooling via <code>hasql-pool</code>, and prepared statements as first-class values.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">opaleye</div>
+        <div class="lib-cat">SQL Generation</div>
+        <p>Strongly-typed SQL query generator for PostgreSQL. Queries are Haskell values that can be inspected, composed, and manipulated before execution.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">redis-simple / hedis</div>
+        <div class="lib-cat">Redis</div>
+        <p>Redis client with support for all Redis commands, Pub/Sub, and connection pooling. Hedis uses a monad to safely sequence Redis transactions.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">beam</div>
+        <div class="lib-cat">SQL</div>
+        <p>Modern SQL library supporting PostgreSQL, MySQL, and SQLite with a unified API. Uses type families for compile-time query verification.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Testing -->
+  <div class="section reveal">
+    <span class="section-label">Quality</span>
+    <h2>Testing Libraries</h2>
+    <div class="lib-grid">
+      <div class="lib-card reveal">
+        <div class="lib-name">QuickCheck</div>
+        <div class="lib-cat">Property-based Testing</div>
+        <p>The original property-based testing library — a Haskell invention that has been ported to nearly every language. Define <em>properties</em> your code must satisfy; QuickCheck generates hundreds of test cases automatically.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">Hedgehog</div>
+        <div class="lib-cat">Property-based Testing</div>
+        <p>Modern alternative to QuickCheck with integrated shrinking — when a failing case is found, Hedgehog automatically minimises it. Excellent for state machine testing.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">HSpec</div>
+        <div class="lib-cat">BDD Testing</div>
+        <p>Behaviour-driven development framework with a readable DSL. Integrates with QuickCheck and Hedgehog. Used in many major Haskell projects.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">tasty</div>
+        <div class="lib-cat">Test Framework</div>
+        <p>Composable test framework that integrates QuickCheck, Hedgehog, HUnit, and golden tests. Hierarchical test names, TAP output, and parallelism built in.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">criterion / gauge</div>
+        <div class="lib-cat">Benchmarking</div>
+        <p>Statistically rigorous micro-benchmarking. Criterion produces HTML reports with timing distributions, outlier detection, and regression information.</p>
+      </div>
+    </div>
+
+    <pre style="margin-top: 1.5rem;"><code><span class="cm">-- QuickCheck property: reverse is its own inverse</span>
+<span class="kw">import</span> <span class="ty">Test.QuickCheck</span>
+
+<span class="fn">prop_reverseInvolutive</span> <span class="op">::</span> [<span class="ty">Int</span>] <span class="op">-></span> <span class="ty">Bool</span>
+<span class="fn">prop_reverseInvolutive</span> xs = reverse (reverse xs) == xs
+
+<span class="cm">-- QuickCheck generates 100+ test cases automatically</span>
+<span class="cm">-- quickCheck prop_reverseInvolutive</span>
+<span class="cm">-- +++ OK, passed 100 tests.</span>
+
+<span class="cm">-- More sophisticated: check sort properties</span>
+<span class="fn">prop_sortIdempotent</span> xs = sort (sort xs) == sort (xs :: [<span class="ty">Int</span>])
+<span class="fn">prop_sortLength</span>      xs = length (sort xs) == length (xs :: [<span class="ty">Int</span>])</code></pre>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Notable others -->
+  <div class="section reveal">
+    <span class="section-label">Notable Mentions</span>
+    <h2>More Essential Libraries</h2>
+    <div class="lib-grid">
+      <div class="lib-card reveal">
+        <div class="lib-name">lens</div>
+        <div class="lib-cat">Optics</div>
+        <p>Edward Kmett's lens library — composable getters/setters for deeply nested data. Controversial in style but enormously powerful for data transformation.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">optics</div>
+        <div class="lib-cat">Optics (alternative)</div>
+        <p>A cleaner-API alternative to lens. Optics are tagged, making error messages comprehensible. Recommended for new projects over the original lens.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">time</div>
+        <div class="lib-cat">Date/Time</div>
+        <p>The standard date and time library. Correct handling of time zones, leap seconds, and calendar arithmetic. Integrates with <code>aeson</code> for JSON serialisation.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">polysemy / effectful</div>
+        <div class="lib-cat">Algebraic Effects</div>
+        <p>Next-generation effect systems. Define effects as data, interpret them however you want. The modern alternative to mtl for large applications.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">rio</div>
+        <div class="lib-cat">Prelude Alternative</div>
+        <p>A batteries-included alternative Prelude from FP Complete. Combines ReaderT pattern, logging, type-safe file paths, and common imports into one package.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">relude</div>
+        <div class="lib-cat">Prelude Alternative</div>
+        <p>Safe and explicit Prelude replacement. Removes partial functions (<code>head</code>, <code>tail</code>), uses <code>Text</code> by default, and adds common utilities.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">hmatrix</div>
+        <div class="lib-cat">Numerical / Linear Algebra</div>
+        <p>Efficient matrix and linear algebra operations backed by LAPACK/BLAS. Includes solvers, decompositions, and FFT support.</p>
+      </div>
+      <div class="lib-card reveal">
+        <div class="lib-name">diagrams</div>
+        <div class="lib-cat">Graphics / Visualisation</div>
+        <p>Composable, functional vector graphics DSL. Output to SVG, PDF, PNG. Used for mathematical diagrams, data visualisation, and algorithm animation.</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div style="font-family: var(--font-mono); font-size: 1.2rem; color: var(--purple); margin-bottom: 0.6rem;">λ haskell guide</div>
+      <p>A comprehensive reference to the Haskell programming language.</p>
+    </div>
+    <div>
+      <h4>Sections</h4>
+      <ul>
+        <li><a href="history.html">History</a></li>
+        <li><a href="functional.html">Concepts</a></li>
+        <li><a href="applications.html">Applications</a></li>
+        <li><a href="libraries.html">Libraries</a></li>
+        <li><a href="future.html">Future</a></li>
+        <li><a href="tidbits.html">Tidbits</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="https://www.haskell.org" target="_blank">haskell.org</a></li>
+        <li><a href="https://hackage.haskell.org" target="_blank">Hackage</a></li>
+        <li><a href="https://hoogle.haskell.org" target="_blank">Hoogle</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>λ haskell guide</span><span>pure functions all the way down</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
